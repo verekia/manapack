@@ -425,6 +425,16 @@ describe('a channel', () => {
     expect(copy[0]).toBe(0)
   })
 
+  test('encode hands out an array of its own, as long as the message and no longer', () => {
+    for (const tags of [[], ['x'], Array.from({ length: 40 }, (_, i) => `tag-${i}`)]) {
+      const packed = wire.encode({ type: 'a', payload: { n: 1, tags } })
+      expect(packed.constructor).toBe(Uint8Array)
+      expect(packed.byteOffset).toBe(0)
+      expect(packed.buffer.byteLength).toBe(packed.length)
+      expect(packed.toHex()).toBe(wire.encodeShared({ type: 'a', payload: { n: 1, tags } }).toHex())
+    }
+  })
+
   test('random bytes are refused or decoded, never followed past their end', () => {
     const random = createRandom(11)
     type Loose = { a: number[]; b?: string[] }
@@ -486,6 +496,48 @@ describe('a payload its schema refuses', () => {
     }
     expect(errors).toHaveLength(1)
     expect(String(errors[0])).toContain('originatorId')
+  })
+
+  test('leaves the numbers a socket has given away as they were, once every one of them has been given', () => {
+    const report = console.error
+    console.error = () => undefined
+    const writer = createWireState()
+    const reader = createWireState()
+    // every string named, in the order both ends number them: they keep the last 256
+    const names: string[] = []
+    const known = () => names.slice(-256)
+    const name = (...strings: string[]) => {
+      for (const s of strings) if (!known().includes(s)) names.push(s)
+    }
+    const send = (payload: Buff[]) => wire.decode(wire.encode({ type: 'm', payload }, writer), reader).payload
+    const sent = (payload: Buff[]) => {
+      for (const { id, originatorId } of payload) name(id, originatorId)
+      expect(send(payload)).toEqual(payload)
+    }
+    const pair = (i: number, t: number): Buff => ({ id: `buff-${i}`, originatorId: `player-${i}`, t })
+    try {
+      for (let i = 0; i < 140; i++) sent([pair(i, i)])
+      for (let round = 0; round < 40; round++) {
+        // the two oldest names give their numbers to the two of a new pair
+        const [gone, goneToo] = known() as [string, string]
+        sent([pair(1000 + round, 5)])
+        // a write that names nothing, then one refused after it named a string
+        sent([pair(1000 + round, 6)])
+        const refused = [{ id: `lost-${round}`, originatorId: undefined as never, t: 7 }]
+        expect(send(refused)).toStrictEqual(refused)
+        // sent self-described, its keys are named as any string of the socket
+        name('id', 'originatorId', 't')
+        // the oldest names are still the ones both ends know, and the two that gave their numbers are new again
+        const [oldest, next] = known() as [string, string]
+        sent([
+          { id: oldest, originatorId: next, t: 8 },
+          { id: gone, originatorId: goneToo, t: 9 },
+        ])
+        sent([pair(1000 + round, 10)])
+      }
+    } finally {
+      console.error = report
+    }
   })
 })
 

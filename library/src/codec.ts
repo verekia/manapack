@@ -70,9 +70,12 @@ export const setWireCompiled = (on: boolean) => {
   compiled = on
 }
 
-// What the write under way changed of its socket's state, to take back if it fails
+// What the write under way changed of its socket's state, to take back if it fails. The length of an array costs
+// more to set than a short message to write: `evictions` is emptied only after a write that named a string, and
+// the deltas kept are counted apart.
 const evictions: (string | undefined)[] = []
 const deltasBefore: number[] = []
+let deltasKept = 0
 
 // A float32 crosses as the 32 bits `u32` reads of it, high byte first. Its four bytes are never stored one by one
 // before the float is read: a processor waits on a load wider than the stores it comes from.
@@ -1269,8 +1272,8 @@ const takeBack = (st: WireState, next: number) => {
     if (evicted !== undefined) st.slots!.set(evicted, slot)
   }
   st.next = next
-  st.deltas.length = deltasBefore.length
-  for (let i = 0; i < deltasBefore.length; i++) st.deltas[i] = deltasBefore[i]!
+  st.deltas.length = deltasKept
+  for (let i = 0; i < deltasKept; i++) st.deltas[i] = deltasBefore[i]!
 }
 
 // The messages one way of a socket: a byte for the type, then its payload. A message type takes its index in
@@ -1307,11 +1310,12 @@ export const channel = <M extends Message>(entries: readonly Entry<M>[]) => {
     const codec = codecs[i]
     const { payload } = message
     state = st
-    const next = st ? st.next : 0
+    let next = 0
     if (st) {
+      next = st.next
       const { deltas } = st
-      deltasBefore.length = deltas.length
-      for (let slot = 0; slot < deltas.length; slot++) deltasBefore[slot] = deltas[slot]!
+      deltasKept = deltas.length
+      for (let slot = 0; slot < deltasKept; slot++) deltasBefore[slot] = deltas[slot]!
     }
     if (strict && codec?.check) {
       at = ''
@@ -1324,7 +1328,7 @@ export const channel = <M extends Message>(entries: readonly Entry<M>[]) => {
     const write = (compiled && fastOf()?.w[i]) || codec?.w
     let typed = true
     for (;;) {
-      evictions.length = 0
+      if (evictions.length !== 0) evictions.length = 0
       let o = 1
       if (typed) {
         buf[0] = i
@@ -1359,7 +1363,8 @@ export const channel = <M extends Message>(entries: readonly Entry<M>[]) => {
 
   return {
     encodeShared,
-    encode: (message: M, st: WireState | null = null): Uint8Array => encodeShared(message, st).slice(),
+    // a copy made by the constructor: `slice` asks what kind of array to make before it makes one
+    encode: (message: M, st: WireState | null = null): Uint8Array => new Uint8Array(encodeShared(message, st)),
     decode: (data: Uint8Array, st: WireState | null = null): M => {
       state = st
       depth = 0
