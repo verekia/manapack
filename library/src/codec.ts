@@ -24,7 +24,8 @@ type Gen = {
   // The compiled function of a struct or a union, made once per channel
   fn: (owner: object, kind: 'w' | 'r', make: (name: string) => string) => string
   id: () => number
-  // The function being made is small enough to carry its number code itself: a large one runs faster calling out
+  // The function being made is small enough to carry the code of a `num` or a `fixed` itself: a large one runs
+  // faster calling out
   inline: boolean
   // ...and to carry a small struct's code in place of a call to it
   nest: boolean
@@ -614,13 +615,13 @@ export const num: Codec<number> = {
 }
 
 // A float32 as its four bytes, for a field that is hardly ever a whole number (a position, an angle): a little
-// faster to write than `num`, which first looks for the integer it could send shorter
+// faster to write than `num`, which first looks for the integer it could send shorter. It is written in place in a
+// struct of any size: its code is short, and called out it was the call an engine no longer inlined in a large one.
 export const float: Codec<number> = {
   w: wFloat,
   r: rFloat,
   sig: 'f',
   gw: (g, value) => {
-    if (!g.inline) return `o=wFloat(${value},u8,o);`
     const x = `x${g.id()}`
     return `{const ${x}=${value};if(typeof ${x}!=='number')o=wFloat(${x},u8,o);else{dv.setFloat32(o,${x});o+=4}}`
   },
@@ -861,7 +862,7 @@ export type Fields<T> = {
   [K in keyof T]-?: undefined extends T[K] ? OptionalCodec<Exclude<T[K], undefined>> : Codec<T[K]>
 }
 
-// A compiled struct of more fields than this calls out for its numbers
+// A compiled struct of more fields than this calls out for its `num` and `fixed` fields
 const INLINE_UP_TO = 12
 // The optional fields every object read carries, sent or not: the ones of the mask's first byte
 const ALWAYS_READ = 7

@@ -760,6 +760,54 @@ describe('the compiled form and the interpreter', () => {
     }
   })
 
+  test('write and read a float alike in a small struct, a big one and a sparse one, and refuse what is not one', () => {
+    type Pose = { x: number; y?: number; rot?: number }
+    const pose = { x: float, y: optional(float), rot: optional(float) }
+    const padding = Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`pad${i}`, optional(bool)]))
+    const poses = lone(
+      struct<{ small: Pose[]; big: Pose[]; sparse: Pose[] }>({
+        small: list(struct<Pose>(pose)),
+        big: list(struct<Pose>({ ...pose, ...padding } as typeof pose)),
+        sparse: list(struct<Pose>(pose, { sparse: true })),
+      }),
+    )
+    const value = () =>
+      pick([0, -0, 0.5, -1.25, 7, 1 / 3, 1e-30, 3.4e38, 1e39, Infinity, -Infinity, NaN, (random() - 0.5) * 6000])
+    const makePose = (): Pose => ({ x: value(), y: maybe(value), rot: maybe(value) })
+    const makePoses = () => Array.from({ length: Math.floor(random() * 5) }, makePose)
+    const rounded = ({ x, y, rot }: Pose): Pose => ({
+      x: Math.fround(x),
+      y: y === undefined ? undefined : Math.fround(y),
+      rot: rot === undefined ? undefined : Math.fround(rot),
+    })
+    for (let i = 0; i < 500; i++) {
+      const message = { type: 'm' as const, payload: { small: makePoses(), big: makePoses(), sparse: makePoses() } }
+      const [fast, slow] = both(() => poses.encode(message))
+      expect(slow.toHex()).toBe(fast.toHex())
+      const [read, readSlow] = both(() => poses.decode(fast).payload)
+      expect(read).toStrictEqual(readSlow)
+      expect(read).toEqual({
+        small: message.payload.small.map(rounded),
+        big: message.payload.big.map(rounded),
+        sparse: message.payload.sparse.map(rounded),
+      })
+    }
+    setWireStrict(true)
+    for (const key of ['small', 'big', 'sparse'] as const) {
+      const bad = { type: 'm' as const, payload: { small: [], big: [], sparse: [], [key]: [{ x: 1, rot: 'left' }] } }
+      const [fast, slow] = both(() => {
+        try {
+          poses.encode(bad as never)
+          return 'sent'
+        } catch (error) {
+          return (error as Error).message
+        }
+      })
+      expect(fast).toBe(slow)
+      expect(fast).toContain('rot')
+    }
+  })
+
   test('refuse the same payloads, and send them self-described the same', () => {
     setWireStrict(true)
     const bad = { type: 'diff', payload: { t: 5, updates: [{ alias: 1, hp: 'full' }] } } as unknown as Message
@@ -795,6 +843,19 @@ describe('the compiled form and the interpreter', () => {
     expect(points.decode(packed, reader).payload).toEqual(big)
     const small = [{ id: 'p7', x: 1.5, y: 2 }]
     expect(points.encode({ type: 'm', payload: small }, writer).length).toBe(1 + 1 + 1 + 4 + 4)
+  })
+
+  test('floats past the end of the buffer in a sparse struct are written again in a longer one too', () => {
+    type Point = { id: string; x?: number; y?: number }
+    const points = lone(list(struct<Point>({ id: sym(), x: optional(float), y: optional(float) }, { sparse: true })))
+    const writer = createWireState()
+    const reader = createWireState()
+    const big = Array.from({ length: 450_000 }, (_, i) => ({ id: `p${i % 50}`, x: i + 0.5, y: -i }))
+    const packed = points.encode({ type: 'm', payload: big }, writer)
+    expect(packed.length).toBeGreaterThan(4_000_000)
+    expect(points.decode(packed, reader).payload).toEqual(big)
+    const small = [{ id: 'p7', x: 1.5 }]
+    expect(points.encode({ type: 'm', payload: small }, writer).length).toBe(1 + 1 + 1 + 1 + 4)
   })
 
   test('a message longer than the buffer is written again in a longer one, state unharmed', () => {
