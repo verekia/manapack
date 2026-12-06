@@ -129,6 +129,9 @@ const rUint = (u8: Uint8Array, o: number): number => {
   return v
 }
 
+// The bytes `wUint` writes for a length
+const sizeOfUint = (v: number) => (v < 128 ? 1 : v < 16384 ? 2 : v < 2097152 ? 3 : v < 268435456 ? 4 : 5)
+
 const wInt = (v: number, u8: Uint8Array, o: number) => wUint(v < 0 ? -2 * v - 1 : 2 * v, u8, o)
 
 const rInt = (u8: Uint8Array, o: number): number => {
@@ -248,30 +251,72 @@ const encoder = new TextEncoder()
 // A string keeps a U+FEFF it starts with: a decoder would take it for a byte order mark and drop it
 const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 
+// Node and Bun write the UTF-8 of a string into a buffer in a call of their own, which costs half of a
+// TextEncoder's. A browser has none, and what stands in for it there is used only if it gives what theirs does.
+type Write = (this: Uint8Array, text: string, offset: number) => number
+const own = (globalThis as { Buffer?: { prototype?: { utf8Write?: Write } } }).Buffer?.prototype
+const proven = <F>(candidate: F | undefined, works: (candidate: F) => boolean): F | undefined => {
+  try {
+    return typeof candidate === 'function' && works(candidate) ? candidate : undefined
+  } catch {
+    return undefined
+  }
+}
+const utf8Write = proven(own?.utf8Write, write => {
+  // a character of two bytes, one of four and a surrogate with no pair, after a byte that is to stay
+  const sample = String.fromCharCode(0x68, 0xe9, 0xd83d, 0xdde1, 0xd800)
+  const bytes = new Uint8Array(16).fill(255)
+  const expected = new Uint8Array(16).fill(255)
+  const { written } = encoder.encodeInto(sample, expected.subarray(1))
+  return write.call(bytes, sample, 1) === written && bytes.join() === expected.join()
+})
+const bun = 'Bun' in globalThis
+
+// Under this length a string of ASCII is written four characters at a time. From it the runtime's own call costs
+// less, where there is one: sooner on Node than on Bun, whose loop is twice as fast.
+const ASCII_UP_TO = utf8Write ? (bun ? 32 : 16) : 128
+
 const wStr = (s: string, u8: Uint8Array, o: number): number => {
   if (typeof s !== 'string') throw new Error(`not a string: ${s}`)
   const length = s.length
-  if (length < 128) {
-    const start = o++
+  if (length < ASCII_UP_TO) {
+    let to = o + 1
     let i = 0
-    for (; i < length; i++) {
-      const c = s.charCodeAt(i)
-      if (c > 127) break
-      u8[o++] = c
+    for (; i + 4 <= length; i += 4) {
+      const a = s.charCodeAt(i)
+      const b = s.charCodeAt(i + 1)
+      const c = s.charCodeAt(i + 2)
+      const d = s.charCodeAt(i + 3)
+      if ((a | b | c | d) > 127) break
+      u8[to] = a
+      u8[to + 1] = b
+      u8[to + 2] = c
+      u8[to + 3] = d
+      to += 4
     }
-    if (i === length) {
-      u8[start] = length
-      return o
+    if (i + 4 > length) {
+      for (; i < length; i++) {
+        const c = s.charCodeAt(i)
+        if (c > 127) break
+        u8[to++] = c
+      }
+      if (i === length) {
+        u8[o] = length
+        return to
+      }
     }
-    o = start
   }
-  const from = o + 5
+  // Any other string: its UTF-8 goes after the room its length takes if it is all ASCII, and moves up if not
+  const from = o + sizeOfUint(length)
   const most = length * 3
-  if (from + most > u8.length) return from + most
-  const { written } = encoder.encodeInto(s, u8.subarray(from, from + most))
-  o = wUint(written, u8, o)
-  u8.copyWithin(o, from, from + written)
-  return o + written
+  if (o + 5 + most > u8.length) return o + 5 + most
+  const written = utf8Write
+    ? utf8Write.call(u8, s, from)
+    : encoder.encodeInto(s, u8.subarray(from, from + most)).written
+  const start = o + sizeOfUint(written)
+  if (start !== from) u8.copyWithin(start, from, from + written)
+  wUint(written, u8, o)
+  return start + written
 }
 
 // Under this length a string of ASCII is built four characters at a time: a TextDecoder costs more to call

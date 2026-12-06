@@ -45,6 +45,28 @@ const over = <T>(codec: Codec<T>, value: T) => lone(codec).decode(pack(codec, va
 // the payload's bytes, without the message type
 const size = <T>(codec: Codec<T>, value: T) => pack(codec, value).length - 1
 
+const utf8 = new TextEncoder()
+// a decoder that keeps a leading U+FEFF, as a string read does
+const fromUtf8 = new TextDecoder('utf-8', { ignoreBOM: true })
+// What a string is on the wire: its length in bytes, then its UTF-8
+const spelled = (s: string) => {
+  const bytes = utf8.encode(s)
+  const length: number[] = []
+  let n = bytes.length
+  for (; n > 127; n >>>= 7) length.push((n & 127) | 128)
+  return [...length, n, ...bytes]
+}
+const hexOf = (bytes: number[]) => Uint8Array.from(bytes).toHex()
+// Strings of every length a write or a read tells apart, all ASCII and with one character that is not
+const LENGTHS = [0, 1, 2, 3, 4, 5, 7, 8, 9, 12, 15, 16, 17, 31, 32, 33, 40, 41, 63, 64, 127, 128, 129, 300]
+const ODD = ['é', '€', '🗡', '\ud800', '\udc00', '\udc00\ud800', '\ufeff']
+const samples = () =>
+  LENGTHS.flatMap(length => {
+    const ascii = Array.from({ length }, (_, i) => String.fromCharCode(33 + (i % 94))).join('')
+    const places = length === 0 ? [] : [0, length >> 1, length - 1]
+    return [ascii, ...ODD.flatMap(odd => places.map(at => ascii.slice(0, at) + odd + ascii.slice(at + 1)))]
+  })
+
 describe('numbers', () => {
   test('an integer comes back exact, whatever its size', () => {
     const integers = [
@@ -178,6 +200,41 @@ describe('strings', () => {
       expect(over(str(), s)).toBe(s)
       expect(over(sym(), s)).toBe(s)
       expect(over(record(bool), { [s]: true })).toEqual({ [s]: true })
+    }
+  })
+
+  test('a string is its length in bytes then its UTF-8, whatever its length and wherever it leaves ASCII', () => {
+    for (const s of samples()) {
+      expect(pack(str(), s).toHex()).toBe(hexOf([0, ...spelled(s)]))
+      expect(pack(sym(), s).toHex()).toBe(hexOf([0, 1, ...spelled(s)]))
+      // a lone surrogate has no UTF-8: it comes back as U+FFFD
+      const back = fromUtf8.decode(utf8.encode(s))
+      expect(over(str(), s)).toBe(back)
+      expect(over(sym(), s)).toBe(back)
+      const writer = createWireState()
+      const reader = createWireState()
+      const named = lone(list(sym()))
+      const first = named.encode({ type: 'm', payload: [s, s] }, writer)
+      expect(first.toHex()).toBe(hexOf([0, 2, 0, ...spelled(s), 2]))
+      expect(named.decode(first, reader).payload).toEqual([back, back])
+    }
+  })
+
+  test('a string whose UTF-8 takes a longer length than its characters do is still its length, then its bytes', () => {
+    for (const s of [
+      'é'.repeat(63),
+      'é'.repeat(64),
+      `${'x'.repeat(126)}é`,
+      `${'x'.repeat(127)}é`,
+      '€'.repeat(42),
+      '€'.repeat(43),
+      '€'.repeat(5461),
+      '€'.repeat(5462),
+      `${'x'.repeat(16_383)}é`,
+      '🗡'.repeat(600_000),
+    ]) {
+      expect(pack(str(), s).toHex()).toBe(hexOf([0, ...spelled(s)]))
+      expect(over(str(), s)).toBe(s)
     }
   })
 
