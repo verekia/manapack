@@ -944,7 +944,8 @@ const layoutOf = (
         const field = object[keys[i]!]
         if (field === undefined) continue
         found[i] = field
-        low |= 1 << i
+        if (i < MASK_WORD_BITS) low |= 1 << i
+        else high |= 1 << (i - MASK_WORD_BITS)
       }
     }
     o = wMask(low, high, u8, o)

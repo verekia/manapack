@@ -680,6 +680,26 @@ describe('the compiled form and the interpreter', () => {
     }
   })
 
+  test('write a struct of more optional fields than a word of its mask holds alike', () => {
+    const keys = Array.from({ length: 56 }, (_, i) => `f${i}`)
+    const wide = lone(
+      struct<Record<string, boolean | undefined>>(Object.fromEntries(keys.map(key => [key, optional(bool)])) as never),
+    )
+    const sent = (payload: Record<string, boolean>) => {
+      const [fast, slow] = both(() => wide.encode({ type: 'm', payload }))
+      expect(slow.toHex()).toBe(fast.toHex())
+      const [read, readSlow] = both(() => wide.decode(fast).payload)
+      expect(read).toStrictEqual(readSlow)
+      expect(read).toEqual(payload)
+    }
+    for (const key of keys) sent({ [key]: true })
+    for (let round = 0; round < 200; round++) {
+      const payload: Record<string, boolean> = {}
+      for (const key of keys) if (random() < (round % 3 === 0 ? 0.05 : 0.5)) payload[key] = random() < 0.5
+      sent(payload)
+    }
+  })
+
   test('refuse the same payloads, and send them self-described the same', () => {
     setWireStrict(true)
     const bad = { type: 'diff', payload: { t: 5, updates: [{ alias: 1, hp: 'full' }] } } as unknown as Message
