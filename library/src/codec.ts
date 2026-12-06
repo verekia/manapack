@@ -241,7 +241,8 @@ const rFloat = (u8: Uint8Array, o: number): number => {
 }
 
 const encoder = new TextEncoder()
-const decoder = new TextDecoder()
+// A string keeps a U+FEFF it starts with: a decoder would take it for a byte order mark and drop it
+const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 
 const wStr = (s: string, u8: Uint8Array, o: number): number => {
   if (typeof s !== 'string') throw new Error(`not a string: ${s}`)

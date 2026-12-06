@@ -173,6 +173,14 @@ describe('strings', () => {
     expect(over(str(), 'é'.repeat(100))).toBe('é'.repeat(100))
   })
 
+  test('a string keeps the U+FEFF it starts with', () => {
+    for (const s of ['\ufeff', '\ufeffzone', `\ufeff${'x'.repeat(40)}`, 'a\ufeffb', '\ufeff\ufeff']) {
+      expect(over(str(), s)).toBe(s)
+      expect(over(sym(), s)).toBe(s)
+      expect(over(record(bool), { [s]: true })).toEqual({ [s]: true })
+    }
+  })
+
   test('a named string is spelled once per socket, then is a byte', () => {
     const wire = lone(list(sym()))
     const writer = createWireState()
