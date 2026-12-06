@@ -251,10 +251,12 @@ const encoder = new TextEncoder()
 // A string keeps a U+FEFF it starts with: a decoder would take it for a byte order mark and drop it
 const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 
-// Node and Bun write the UTF-8 of a string into a buffer in a call of their own, which costs half of a
-// TextEncoder's. A browser has none, and what stands in for it there is used only if it gives what theirs does.
+// Node and Bun read and write the UTF-8 of a buffer in calls of their own, which cost half of a TextDecoder's and
+// of a TextEncoder's. A browser has neither, and what stands in for them there is used only if it gives what
+// theirs do.
+type Slice = (this: Uint8Array, start: number, end: number) => string
 type Write = (this: Uint8Array, text: string, offset: number) => number
-const own = (globalThis as { Buffer?: { prototype?: { utf8Write?: Write } } }).Buffer?.prototype
+const own = (globalThis as { Buffer?: { prototype?: { utf8Slice?: Slice; utf8Write?: Write } } }).Buffer?.prototype
 const proven = <F>(candidate: F | undefined, works: (candidate: F) => boolean): F | undefined => {
   try {
     return typeof candidate === 'function' && works(candidate) ? candidate : undefined
@@ -262,6 +264,11 @@ const proven = <F>(candidate: F | undefined, works: (candidate: F) => boolean): 
     return undefined
   }
 }
+const utf8Slice = proven(own?.utf8Slice, slice => {
+  // a byte order mark, a character cut short and a whole one, between two bytes that are not to be read
+  const bytes = new Uint8Array([0x21, 0xef, 0xbb, 0xbf, 0xe2, 0x82, 0x68, 0xc3, 0xa9, 0xc3])
+  return slice.call(bytes, 1, 9) === decoder.decode(bytes.subarray(1, 9))
+})
 const utf8Write = proven(own?.utf8Write, write => {
   // a character of two bytes, one of four and a surrogate with no pair, after a byte that is to stay
   const sample = String.fromCharCode(0x68, 0xe9, 0xd83d, 0xdde1, 0xd800)
@@ -319,29 +326,82 @@ const wStr = (s: string, u8: Uint8Array, o: number): number => {
   return start + written
 }
 
-// Under this length a string of ASCII is built four characters at a time: a TextDecoder costs more to call
-const SHORT_STRING = 16
+const fromCharCode = String.fromCharCode
 
-const text = (u8: Uint8Array, o: number, end: number): string => {
-  if (end - o < SHORT_STRING) {
-    let s = ''
-    let i = o
-    for (; i + 4 <= end; i += 4) {
-      const a = u8[i]!
-      const b = u8[i + 1]!
-      const c = u8[i + 2]!
-      const d = u8[i + 3]!
-      if ((a | b | c | d) > 127) return decoder.decode(u8.subarray(o, end))
-      s += String.fromCharCode(a, b, c, d)
-    }
-    for (; i < end; i++) {
-      const a = u8[i]!
-      if (a > 127) return decoder.decode(u8.subarray(o, end))
-      s += String.fromCharCode(a)
-    }
-    return s
+// Under this length a string of ASCII is one call with its characters for arguments: nothing builds it for less.
+// On Bun an argument costs as much as two characters of its own slice, which is the cheaper of the two from 8.
+const SHORT_STRING = utf8Slice && bun ? 8 : 16
+// Up to this one, where the runtime has no call of its own, it is that same call over an array kept for the length:
+// a TextDecoder costs three times as much to reach from a page
+const SPREAD_UP_TO = 40
+const spreads: number[][] = []
+
+const longText = (u8: Uint8Array, o: number, end: number): string => {
+  if (utf8Slice) return utf8Slice.call(u8, o, end)
+  const n = end - o
+  if (n <= SPREAD_UP_TO) {
+    const codes = (spreads[n] ??= Array.from({ length: n }, () => 0))
+    let all = 0
+    for (let i = 0; i < n; i++) all |= codes[i] = u8[o + i]!
+    if (all < 128) return fromCharCode.apply(null, codes)
   }
   return decoder.decode(u8.subarray(o, end))
+}
+
+// The bytes are read four at a time as far as the string goes, then given to the call that fits its length
+const text = (u8: Uint8Array, o: number, end: number): string => {
+  const n = end - o
+  if (n >= SHORT_STRING) return longText(u8, o, end)
+  if (n < 4) {
+    if (n === 0) return ''
+    const a = u8[o]!
+    if (n === 1) return a < 128 ? fromCharCode(a) : longText(u8, o, end)
+    const b = u8[o + 1]!
+    if (n === 2) return (a | b) < 128 ? fromCharCode(a, b) : longText(u8, o, end)
+    const c = u8[o + 2]!
+    return (a | b | c) < 128 ? fromCharCode(a, b, c) : longText(u8, o, end)
+  }
+  const a = u8[o]!
+  const b = u8[o + 1]!
+  const c = u8[o + 2]!
+  const d = u8[o + 3]!
+  let all = a | b | c | d
+  if (n < 8) {
+    if (n === 4) return all < 128 ? fromCharCode(a, b, c, d) : longText(u8, o, end)
+    const e = u8[o + 4]!
+    if (n === 5) return (all | e) < 128 ? fromCharCode(a, b, c, d, e) : longText(u8, o, end)
+    const f = u8[o + 5]!
+    if (n === 6) return (all | e | f) < 128 ? fromCharCode(a, b, c, d, e, f) : longText(u8, o, end)
+    const g = u8[o + 6]!
+    return (all | e | f | g) < 128 ? fromCharCode(a, b, c, d, e, f, g) : longText(u8, o, end)
+  }
+  const e = u8[o + 4]!
+  const f = u8[o + 5]!
+  const g = u8[o + 6]!
+  const h = u8[o + 7]!
+  all |= e | f | g | h
+  if (n < 12) {
+    if (n === 8) return all < 128 ? fromCharCode(a, b, c, d, e, f, g, h) : longText(u8, o, end)
+    const i = u8[o + 8]!
+    if (n === 9) return (all | i) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i) : longText(u8, o, end)
+    const j = u8[o + 9]!
+    if (n === 10) return (all | i | j) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j) : longText(u8, o, end)
+    const k = u8[o + 10]!
+    return (all | i | j | k) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j, k) : longText(u8, o, end)
+  }
+  const i = u8[o + 8]!
+  const j = u8[o + 9]!
+  const k = u8[o + 10]!
+  const l = u8[o + 11]!
+  all |= i | j | k | l
+  if (n === 12) return all < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j, k, l) : longText(u8, o, end)
+  const m = u8[o + 12]!
+  if (n === 13) return (all | m) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j, k, l, m) : longText(u8, o, end)
+  const p = u8[o + 13]!
+  if (n === 14)
+    return (all | m | p) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j, k, l, m, p) : longText(u8, o, end)
+  const q = u8[o + 14]!
+  return (all | m | p | q) < 128 ? fromCharCode(a, b, c, d, e, f, g, h, i, j, k, l, m, p, q) : longText(u8, o, end)
 }
 
 const rStr = (u8: Uint8Array, o: number): string => {
@@ -357,10 +417,16 @@ const rStr = (u8: Uint8Array, o: number): string => {
 }
 
 // The strings a stateless channel spells every time (a zone id, a key of a self-described object) are few: the
-// last read of each comes back without being built again, once checked against the bytes
-const RECENT = 256
+// last read of each comes back without being built again, once its bytes are found to be the ones it was built
+// from. They are kept and compared four to a word. A string has the slot its first, middle and last four bytes
+// give it, so that ids told apart at either end or in between seldom share one.
+const RECENT = 1024
+const RECENT_SHIFT = 22
 const RECENT_UP_TO = 32
+const RECENT_WORDS = RECENT_UP_TO / 4
 const recent: string[] = Array.from({ length: RECENT }, () => '')
+const recentLength = new Uint8Array(RECENT)
+const recentWords = new Int32Array(RECENT * RECENT_WORDS)
 
 const rSpelled = (u8: Uint8Array, o: number): string => {
   const length = u8[o]!
@@ -368,24 +434,45 @@ const rSpelled = (u8: Uint8Array, o: number): string => {
   const from = o + 1
   const end = from + length
   if (!(end <= u8.length)) throw new Error('string past the end')
-  const slot =
-    (length * 31 +
-      u8[from]! * 7 +
-      u8[from + (length >> 1)]! * 13 +
-      u8[end - 1]! * 17 +
-      u8[end - 2 < from ? from : end - 2]! * 3) &
-    (RECENT - 1)
-  const known = recent[slot]!
-  if (known.length === length) {
-    let i = 0
-    while (i < length && known.charCodeAt(i) === u8[from + i]) i++
-    if (i === length) {
-      cursor.o = end
-      return known
+  let first: number
+  let last: number
+  let middle = 0
+  if (length < 4) {
+    first = last = (u8[from]! << 16) | (length > 1 ? u8[from + 1]! << 8 : 0) | (length > 2 ? u8[from + 2]! : 0)
+  } else {
+    // between them the first word and the last are every byte of a string of up to 8
+    first = (u8[from]! << 24) | (u8[from + 1]! << 16) | (u8[from + 2]! << 8) | u8[from + 3]!
+    last = (u8[end - 4]! << 24) | (u8[end - 3]! << 16) | (u8[end - 2]! << 8) | u8[end - 1]!
+    if (length > 8) {
+      const half = from + (length >> 1) - 2
+      middle = (u8[half]! << 24) | (u8[half + 1]! << 16) | (u8[half + 2]! << 8) | u8[half + 3]!
     }
   }
-  const s = rStr(u8, o)
-  if (s.length === length) recent[slot] = s
+  const slot =
+    (Math.imul(Math.imul(Math.imul(first, 0x9e3779b1) ^ middle, 0xc2b2ae35) ^ last, 0x85ebca6b) +
+      Math.imul(length, 0x27d4eb2f)) >>>
+    RECENT_SHIFT
+  const base = slot * RECENT_WORDS
+  // the words between the first and the last
+  const stop = end - 4
+  if (recentLength[slot] === length && recentWords[base] === first && recentWords[base + 1] === last) {
+    let i = from + 4
+    for (let word = base + 2; i < stop; i += 4, word++) {
+      if (recentWords[word] !== ((u8[i]! << 24) | (u8[i + 1]! << 16) | (u8[i + 2]! << 8) | u8[i + 3]!)) break
+    }
+    if (i >= stop) {
+      cursor.o = end
+      return recent[slot]!
+    }
+  }
+  const s = text(u8, from, end)
+  recent[slot] = s
+  recentLength[slot] = length
+  recentWords[base] = first
+  recentWords[base + 1] = last
+  for (let i = from + 4, word = base + 2; i < stop; i += 4, word++)
+    recentWords[word] = (u8[i]! << 24) | (u8[i + 1]! << 16) | (u8[i + 2]! << 8) | u8[i + 3]!
+  cursor.o = end
   return s
 }
 

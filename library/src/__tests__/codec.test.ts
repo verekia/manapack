@@ -238,6 +238,61 @@ describe('strings', () => {
     }
   })
 
+  test('bytes that are not UTF-8 are read as a TextDecoder reads them', () => {
+    const random = createRandom(9)
+    const free = lone(str())
+    const named = lone(sym())
+    for (let round = 0; round < 3000; round++) {
+      const length = Math.floor(random() * 48)
+      const bytes = Array.from({ length }, () =>
+        random() < 0.8 ? 32 + Math.floor(random() * 95) : Math.floor(random() * 256),
+      )
+      const expected = fromUtf8.decode(Uint8Array.from(bytes))
+      expect(free.decode(Uint8Array.from([0, length, ...bytes])).payload).toBe(expected)
+      // spelled twice: the second read is the one the reader kept of the first
+      expect(named.decode(Uint8Array.from([0, 1, length, ...bytes])).payload).toBe(expected)
+      expect(named.decode(Uint8Array.from([0, 1, length, ...bytes])).payload).toBe(expected)
+    }
+  })
+
+  test('three bytes of any kind UTF-8 tells apart are read as a TextDecoder reads them, wherever they are', () => {
+    // the ends of each range the first byte of a character may be in, and the ones after it
+    const EDGES = [
+      0x00, 0x41, 0x7f, 0x80, 0x8f, 0x90, 0x9f, 0xa0, 0xbf, 0xc0, 0xc1, 0xc2, 0xdf, 0xe0, 0xe1, 0xec, 0xed, 0xee, 0xef,
+      0xf0, 0xf1, 0xf3, 0xf4, 0xf5, 0xff,
+    ]
+    const free = lone(str())
+    const named = lone(sym())
+    const differing: string[] = []
+    // alone, before and after ASCII in a short string, and inside a long one
+    for (const [before, after] of [
+      [0, 0],
+      [0, 4],
+      [4, 0],
+      [9, 30],
+    ] as const) {
+      const bytes = new Uint8Array(before + 3 + after).fill(0x61)
+      const asFree = Uint8Array.from([0, bytes.length, ...bytes])
+      const asNamed = Uint8Array.from([0, 1, bytes.length, ...bytes])
+      for (const a of EDGES)
+        for (const b of EDGES)
+          for (const c of EDGES) {
+            bytes.set([a, b, c], before)
+            asFree.set(bytes, 2)
+            asNamed.set(bytes, 3)
+            const expected = fromUtf8.decode(bytes)
+            // a named string twice: the second read is the one the reader kept of the first
+            if (
+              free.decode(asFree).payload !== expected ||
+              named.decode(asNamed).payload !== expected ||
+              named.decode(asNamed).payload !== expected
+            )
+              differing.push(bytes.toHex())
+          }
+    }
+    expect(differing).toEqual([])
+  })
+
   test('a named string is spelled once per socket, then is a byte', () => {
     const wire = lone(list(sym()))
     const writer = createWireState()
@@ -288,6 +343,47 @@ describe('strings', () => {
     ]
     for (let round = 0; round < 500; round++) {
       const ids = Array.from({ length: 1 + Math.floor(random() * 8) }, () => pool[Math.floor(random() * pool.length)]!)
+      expect(wire.decode(wire.encode({ type: 'm', payload: ids })).payload).toEqual(ids)
+    }
+  })
+
+  test('a string spelled again is told from one that differs by any one of its bytes', () => {
+    const wire = lone(list(sym()))
+    for (let length = 1; length <= 34; length++) {
+      const one = 'a'.repeat(length)
+      for (let at = 0; at < length; at++) {
+        const other = `${one.slice(0, at)}b${one.slice(at + 1)}`
+        const ids = [one, other, one, other, other, one]
+        expect(wire.decode(wire.encode({ type: 'm', payload: ids })).payload).toEqual(ids)
+      }
+    }
+  })
+
+  test('strings spelled again that are alike but for a few bytes are told apart, wherever those are', () => {
+    const wire = lone(list(sym()))
+    const random = createRandom(21)
+    for (const length of [1, 2, 3, 4, 5, 8, 9, 12, 13, 20, 31, 32]) {
+      for (const at of new Set([0, Math.max(0, (length >> 1) - 2), Math.max(0, length - 4)])) {
+        const span = Math.min(4, length - at)
+        // more of them than a reader keeps, so that some take the place of others
+        const ids = Array.from({ length: 3000 }, () => {
+          const odd = Array.from({ length: span }, () => String.fromCharCode(33 + Math.floor(random() * 94))).join('')
+          return 'z'.repeat(at) + odd + 'z'.repeat(length - at - span)
+        })
+        for (let pass = 0; pass < 2; pass++) {
+          for (let from = 0; from < ids.length; from += 60) {
+            const some = ids.slice(from, from + 60)
+            expect(wire.decode(wire.encode({ type: 'm', payload: some })).payload).toEqual(some)
+          }
+        }
+      }
+    }
+    // and strings that start and end alike, of one word said a different number of times: the longer ones, then
+    // the shorter ones again
+    for (let round = 0; round < 3000; round++) {
+      const word = Array.from({ length: 4 }, () => String.fromCharCode(33 + Math.floor(random() * 94))).join('')
+      const longer = Array.from({ length: 8 }, (_, times) => word.repeat(times + 1))
+      const ids = [...longer, ...longer.toReversed()]
       expect(wire.decode(wire.encode({ type: 'm', payload: ids })).payload).toEqual(ids)
     }
   })
@@ -928,5 +1024,61 @@ describe('the compiled form and the interpreter', () => {
     expect(packed.length).toBeGreaterThan(64 * 1024)
     expect(wire.decode(packed, reader)).toEqual(big)
     expect(wire.decode(wire.encode(small, writer), reader)).toEqual(small)
+  })
+})
+
+describe('where a runtime has no call of its own for UTF-8, as a browser has none', () => {
+  test('strings are written and read as where it has one', async () => {
+    // a second copy of the codec, which finds no Buffer as it loads
+    const path = '../codec?without-buffer'
+    const kept = globalThis.Buffer
+    let plain: typeof import('../codec')
+    globalThis.Buffer = undefined as never
+    try {
+      plain = (await import(path)) as typeof import('../codec')
+    } finally {
+      globalThis.Buffer = kept
+    }
+    expect(plain.channel).not.toBe(channel)
+    type Strings = { type: 'm'; payload: { free: string[]; named: string[] } }
+    const here = channel<Strings>([['m', struct({ free: list(str()), named: list(sym()) })]])
+    const there = plain.channel<Strings>([
+      ['m', plain.struct({ free: plain.list(plain.str()), named: plain.list(plain.sym()) })],
+    ])
+    expect(there.fingerprint).toBe(here.fingerprint)
+    const random = createRandom(13)
+    const texts = [
+      ...samples(),
+      ...Array.from({ length: 400 }, () =>
+        Array.from({ length: Math.floor(random() * 60) }, () =>
+          String.fromCharCode(random() < 0.9 ? 32 + Math.floor(random() * 95) : Math.floor(random() * 0xffff)),
+        ).join(''),
+      ),
+    ]
+    for (const stateful of [false, true]) {
+      const writerHere = stateful ? createWireState() : null
+      const writerThere = stateful ? plain.createWireState() : null
+      const readerHere = stateful ? createWireState() : null
+      const readerThere = stateful ? plain.createWireState() : null
+      for (const s of texts) {
+        const message: Strings = { type: 'm', payload: { free: [s, s], named: [s, 'zone-1', s] } }
+        const packed = here.encode(message, writerHere)
+        expect(there.encode(message, writerThere).toHex()).toBe(packed.toHex())
+        expect(there.decode(packed, readerThere)).toEqual(here.decode(packed, readerHere))
+      }
+    }
+    // and what is not UTF-8 is read alike
+    const free = lone(list(sym()))
+    const freeThere = plain.channel<{ type: 'm'; payload: string[] }>([['m', plain.list(plain.sym())]])
+    for (let round = 0; round < 2000; round++) {
+      const length = Math.floor(random() * 48)
+      const bytes = Array.from({ length }, () =>
+        random() < 0.8 ? 32 + Math.floor(random() * 95) : Math.floor(random() * 256),
+      )
+      const packed = Uint8Array.from([0, 2, 1, length, ...bytes, 1, length, ...bytes])
+      const expected = fromUtf8.decode(Uint8Array.from(bytes))
+      expect(freeThere.decode(packed).payload).toEqual([expected, expected])
+      expect(free.decode(packed).payload).toEqual([expected, expected])
+    }
   })
 })
