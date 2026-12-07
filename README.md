@@ -148,32 +148,32 @@ Any reader, any order, against manapack without a state:
 
 | library                              | size             | write, Node      | read, Node       | write, Bun       | read, Bun        |
 | ------------------------------------ | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
-| JSON                                 | 🟢 3.25× smaller | 🟢 6.87× faster  | 🟢 7.98× faster  | 🟢 4.33× faster  | 🟢 3.88× faster  |
-| msgpackr                             | 🟢 1.52× smaller | 🟢 2.29× faster  | 🟢 4.31× faster  | 🟢 3.95× faster  | 🟢 5.11× faster  |
-| @msgpack/msgpack                     | 🟢 1.52× smaller | 🟢 3.08× faster  | 🟢 4.72× faster  | 🟢 4.64× faster  | 🟢 7.02× faster  |
-| cbor-x                               | 🟢 1.52× smaller | 🟢 2.45× faster  | 🟢 4.55× faster  | 🟢 3.24× faster  | 🟢 5.65× faster  |
-| protobufjs                           | 🟢 1.14× smaller | 🟢 2.35× faster  | 🟢 2.04× faster  | 🟢 3.09× faster  | 🟢 3.09× faster  |
-| @bufbuild/protobuf                   | 🟢 1.14× smaller | 🟢 5.52× faster  | 🟢 4.68× faster  | 🟢 7.23× faster  | 🟢 6.55× faster  |
-| avsc                                 | 🟢 1.14× smaller | 🟢 2.09× faster  | 🟢 2.13× faster  | 🟢 3.19× faster  | 🟢 3.96× faster  |
-| flatbuffers (read in place)          | 🟢 1.62× smaller | 🟢 5.37× faster  | 🟢 2.55× faster  | 🟢 4.36× faster  | 🟢 2.35× faster  |
-| bebop                                | 🟢 1.29× smaller | 🟢 2.03× faster  | 🟢 1.97× faster  | 🟢 2.26× faster  | 🟢 3.06× faster  |
-| @apache-fory/core                    | 🟢 1.15× smaller | 🟢 1.43× faster  | 🟢 1.45× faster  | 🟢 1.76× faster  | 🟢 1.19× faster  |
-| packcat                              | 🟢 1.14× smaller | 🟢 2.60× faster  | 🟢 1.94× faster  | 🟢 3.35× faster  | 🟢 2.08× faster  |
-| @geckos.io/typed-array-buffer-schema | 🟢 1.12× smaller | 🟢 38.33× faster | 🟢 59.65× faster | 🟢 56.07× faster | 🟢 59.42× faster |
-| tinybuf                              | 🟢 1.14× smaller | 🟢 4.76× faster  | 🟢 2.40× faster  | 🟢 3.42× faster  | 🟢 2.90× faster  |
-| @hpx7/delta-pack                     | ⚪ even          | 🟢 2.08× faster  | 🟢 2.66× faster  | 🟢 2.97× faster  | 🟢 3.22× faster  |
-| @timeleap/sia                        | ⚪ even          | ⚪ even          | ⚪ even          | 🔴 1.07× slower  | 🟢 1.88× faster  |
-| sirdez                               | 🟢 1.14× smaller | ⚪ even          | ⚪ even          | 🟢 1.12× faster  | 🟢 1.19× faster  |
+| JSON                                 | 🟢 3.25× smaller | 🟢 8.91× faster  | 🟢 9.68× faster  | 🟢 6.22× faster  | 🟢 6.26× faster  |
+| msgpackr                             | 🟢 1.52× smaller | 🟢 3.11× faster  | 🟢 6.23× faster  | 🟢 5.02× faster  | 🟢 8.07× faster  |
+| @msgpack/msgpack                     | 🟢 1.52× smaller | 🟢 4.35× faster  | 🟢 7.26× faster  | 🟢 5.99× faster  | 🟢 10.25× faster |
+| cbor-x                               | 🟢 1.52× smaller | 🟢 3.42× faster  | 🟢 6.55× faster  | 🟢 4.09× faster  | 🟢 8.84× faster  |
+| protobufjs                           | 🟢 1.14× smaller | 🟢 3.36× faster  | 🟢 3.25× faster  | 🟢 3.76× faster  | 🟢 4.45× faster  |
+| @bufbuild/protobuf                   | 🟢 1.14× smaller | 🟢 7.28× faster  | 🟢 7.52× faster  | 🟢 9.23× faster  | 🟢 9.92× faster  |
+| avsc                                 | 🟢 1.14× smaller | 🟢 2.88× faster  | 🟢 2.89× faster  | 🟢 4.04× faster  | 🟢 6.12× faster  |
+| flatbuffers (read in place)          | 🟢 1.62× smaller | 🟢 7.21× faster  | 🟢 3.66× faster  | 🟢 5.30× faster  | 🟢 3.52× faster  |
+| bebop                                | 🟢 1.29× smaller | 🟢 2.72× faster  | 🟢 2.74× faster  | 🟢 2.88× faster  | 🟢 2.83× faster  |
+| @apache-fory/core                    | 🟢 1.15× smaller | 🟢 2.01× faster  | 🟢 2.21× faster  | 🟢 1.96× faster  | 🟢 1.80× faster  |
+| packcat                              | 🟢 1.14× smaller | 🟢 3.53× faster  | 🟢 2.50× faster  | 🟢 4.17× faster  | 🟢 3.22× faster  |
+| @geckos.io/typed-array-buffer-schema | 🟢 1.12× smaller | 🟢 45.73× faster | 🟢 81.89× faster | 🟢 59.21× faster | 🟢 68.69× faster |
+| tinybuf                              | 🟢 1.14× smaller | 🟢 6.12× faster  | 🟢 3.03× faster  | 🟢 4.11× faster  | 🟢 4.29× faster  |
+| @hpx7/delta-pack                     | ⚪ even          | 🟢 2.70× faster  | 🟢 3.47× faster  | 🟢 3.70× faster  | 🟢 4.57× faster  |
+| @timeleap/sia                        | ⚪ even          | 🟢 1.39× faster  | 🟢 1.45× faster  | 🟢 1.19× faster  | 🟢 2.90× faster  |
+| sirdez                               | 🟢 1.14× smaller | 🟢 1.46× faster  | 🟢 1.14× faster  | 🟢 1.41× faster  | 🟢 1.82× faster  |
 
 Messages read in order on one socket, against manapack with its socket state:
 
 | library                     | size             | write, Node     | read, Node       | write, Bun      | read, Bun        |
 | --------------------------- | ---------------- | --------------- | ---------------- | --------------- | ---------------- |
-| msgpackr (records, float32) | 🟢 2.13× smaller | 🟢 2.77× faster | 🟢 3.86× faster  | 🟢 5.49× faster | 🟢 9.61× faster  |
-| cbor-x (records, float32)   | 🟢 2.28× smaller | 🟢 3.05× faster | 🟢 4.09× faster  | 🟢 4.52× faster | 🟢 9.61× faster  |
-| @colyseus/schema            | 🟢 1.17× smaller | 🟢 2.98× faster | 🟢 19.86× faster | 🟢 5.86× faster | 🟢 18.41× faster |
+| msgpackr (records, float32) | 🟢 2.13× smaller | 🟢 3.79× faster | 🟢 4.10× faster  | 🟢 5.67× faster | 🟢 10.79× faster |
+| cbor-x (records, float32)   | 🟢 2.28× smaller | 🟢 4.32× faster | 🟢 4.50× faster  | 🟢 4.53× faster | 🟢 9.88× faster  |
+| @colyseus/schema            | 🟢 1.17× smaller | 🟢 4.37× faster | 🟢 16.91× faster | 🟢 5.96× faster | 🟢 17.96× faster |
 
-Node 22.23.4 and Bun 1.4.4, Intel Xeon Processor @ 2.10GHz, 4 cores, 2026-11-14. `bun run bench` runs it all again.
+Node 22.23.5 and Bun 1.4.4, Intel Xeon Processor @ 2.30GHz, 4 cores, 2026-12-07. `bun run bench` runs it all again.
 
 <!-- bench:end -->
 

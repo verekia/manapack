@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-14",
-  "cpu": "Intel Xeon Processor @ 2.10GHz, 4 cores",
+  "date": "2026-12-07",
+  "cpu": "Intel Xeon Processor @ 2.30GHz, 4 cores",
   "repeat": 3,
   "runtimes": {
-    "node": "22.23.4",
+    "node": "22.23.5",
     "bun": "1.4.4"
   },
   "rows": [
@@ -17,8 +17,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1633.85546875,
-      "encodeNs": 9949.32421875,
-      "decodeNs": 6025.62890625,
+      "encodeNs": 8193.28515625,
+      "decodeNs": 3351.2421875,
       "sink": true
     },
     {
@@ -31,8 +31,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 691.796875,
-      "encodeNs": 4289.65234375,
-      "decodeNs": 2922.9921875,
+      "encodeNs": 3454.09375,
+      "decodeNs": 2017.1796875,
       "sink": true
     },
     {
@@ -45,8 +45,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 46.81640625,
-      "encodeNs": 194.23046875,
-      "decodeNs": 232.8671875,
+      "encodeNs": 159.3984375,
+      "decodeNs": 142.625,
       "sink": true
     },
     {
@@ -59,8 +59,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1635.18359375,
-      "encodeNs": 8552.5234375,
-      "decodeNs": 8970.77734375,
+      "encodeNs": 6991.7109375,
+      "decodeNs": 6870.3671875,
       "sink": true
     },
     {
@@ -73,8 +73,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 693.19921875,
-      "encodeNs": 3902.7265625,
-      "decodeNs": 3125.33984375,
+      "encodeNs": 3118.57421875,
+      "decodeNs": 2439.26953125,
       "sink": true
     },
     {
@@ -87,8 +87,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 48.375,
-      "encodeNs": 634.734375,
-      "decodeNs": 226.5234375,
+      "encodeNs": 523.82421875,
+      "decodeNs": 169.66796875,
       "sink": true
     },
     {
@@ -101,8 +101,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1832.18359375,
-      "encodeNs": 7680.69921875,
-      "decodeNs": 8093.140625,
+      "encodeNs": 6076.08984375,
+      "decodeNs": 5676.48046875,
       "sink": true
     },
     {
@@ -115,8 +115,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 783.16796875,
-      "encodeNs": 4171.2578125,
-      "decodeNs": 2703.640625,
+      "encodeNs": 3257.90625,
+      "decodeNs": 1915.921875,
       "sink": true
     },
     {
@@ -129,8 +129,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 62.109375,
-      "encodeNs": 265.56640625,
-      "decodeNs": 262.2109375,
+      "encodeNs": 208.90625,
+      "decodeNs": 182.859375,
       "sink": true
     },
     {
@@ -143,8 +143,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1832.18359375,
-      "encodeNs": 92431.296875,
-      "decodeNs": 133524.0703125,
+      "encodeNs": 60884.5546875,
+      "decodeNs": 85607.8203125,
       "sink": true
     },
     {
@@ -157,8 +157,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 741.03125,
-      "encodeNs": 39976.33203125,
-      "decodeNs": 44156.1796875,
+      "encodeNs": 27884.12890625,
+      "decodeNs": 30177.81640625,
       "sink": true
     },
     {
@@ -171,8 +171,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 59.0703125,
-      "encodeNs": 3210.94921875,
-      "decodeNs": 4951.5703125,
+      "encodeNs": 2119.33984375,
+      "decodeNs": 3190.1015625,
       "sink": true
     },
     {
@@ -185,8 +185,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 5276.90234375,
-      "encodeNs": 28679.95703125,
-      "decodeNs": 42358.59375,
+      "encodeNs": 22656.1484375,
+      "decodeNs": 29954.7578125,
       "sink": true
     },
     {
@@ -199,8 +199,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1384.6875,
-      "encodeNs": 8523.91015625,
-      "decodeNs": 8718.47265625,
+      "encodeNs": 6586.1171875,
+      "decodeNs": 5982.90234375,
       "sink": true
     },
     {
@@ -213,8 +213,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 140.4375,
-      "encodeNs": 931.99609375,
-      "decodeNs": 900.89453125,
+      "encodeNs": 749.27734375,
+      "decodeNs": 676.375,
       "sink": true
     },
     {
@@ -227,8 +227,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3806.50390625,
-      "encodeNs": 43069.14453125,
-      "decodeNs": 27543.83203125,
+      "encodeNs": 15283.99609375,
+      "decodeNs": 20112.4140625,
       "sink": true
     },
     {
@@ -241,8 +241,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 924.328125,
-      "encodeNs": 5021.95703125,
-      "decodeNs": 6233.01953125,
+      "encodeNs": 4100.19140625,
+      "decodeNs": 4578.1015625,
       "sink": true
     },
     {
@@ -255,8 +255,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 96.19921875,
-      "encodeNs": 524.4375,
-      "decodeNs": 663.01953125,
+      "encodeNs": 429.765625,
+      "decodeNs": 480.4140625,
       "sink": true
     },
     {
@@ -269,8 +269,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2134.79296875,
-      "encodeNs": 13181.81640625,
-      "decodeNs": 5932.40625,
+      "encodeNs": 10780.38671875,
+      "decodeNs": 4886.56640625,
       "sink": true
     },
     {
@@ -283,8 +283,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 695.11328125,
-      "encodeNs": 6019.5625,
-      "decodeNs": 2112.61328125,
+      "encodeNs": 4919.7109375,
+      "decodeNs": 1799.6796875,
       "sink": true
     },
     {
@@ -297,8 +297,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 61.24609375,
-      "encodeNs": 479.8046875,
-      "decodeNs": 227.75,
+      "encodeNs": 388.40234375,
+      "decodeNs": 177.953125,
       "sink": true
     },
     {
@@ -311,8 +311,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3806.48046875,
-      "encodeNs": 4868978.953125,
-      "decodeNs": 319752.44140625,
+      "encodeNs": 3685845.578125,
+      "decodeNs": 210733.171875,
       "sink": true
     },
     {
@@ -325,8 +325,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 924.3125,
-      "encodeNs": 1214034.2265625,
-      "decodeNs": 81303.85546875,
+      "encodeNs": 942809.984375,
+      "decodeNs": 57014.59375,
       "sink": true
     },
     {
@@ -339,8 +339,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 96.19921875,
-      "encodeNs": 107679.08203125,
-      "decodeNs": 9248.875,
+      "encodeNs": 89422.7265625,
+      "decodeNs": 6019.26953125,
       "sink": true
     },
     {
@@ -353,8 +353,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3806.48046875,
-      "encodeNs": 67554.75390625,
-      "decodeNs": 58979.609375,
+      "encodeNs": 52922.9609375,
+      "decodeNs": 45386.6875,
       "sink": true
     },
     {
@@ -367,8 +367,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 924.3125,
-      "encodeNs": 23945.77734375,
-      "decodeNs": 14916.44921875,
+      "encodeNs": 18228.72265625,
+      "decodeNs": 10573.00390625,
       "sink": true
     },
     {
@@ -381,8 +381,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 96.19921875,
-      "encodeNs": 2384.59375,
-      "decodeNs": 1552.21875,
+      "encodeNs": 1893.01171875,
+      "decodeNs": 1115.9921875,
       "sink": true
     },
     {
@@ -395,8 +395,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2153.18359375,
-      "encodeNs": 30191.671875,
-      "decodeNs": 89587.73828125,
+      "encodeNs": 24859.4765625,
+      "decodeNs": 58150.87890625,
       "sink": true
     },
     {
@@ -409,8 +409,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 356.43359375,
-      "encodeNs": 5891.0078125,
-      "decodeNs": 10263.921875,
+      "encodeNs": 4972.96484375,
+      "decodeNs": 6764.26171875,
       "sink": true
     },
     {
@@ -434,8 +434,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1581.28125,
-      "encodeNs": 12290.1484375,
-      "decodeNs": 10524.875,
+      "encodeNs": 9863.38671875,
+      "decodeNs": 6577.1015625,
       "sink": true
     },
     {
@@ -448,8 +448,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 590.53515625,
-      "encodeNs": 4269.44140625,
-      "decodeNs": 3648.07421875,
+      "encodeNs": 3233.5078125,
+      "decodeNs": 2425.5546875,
       "sink": true
     },
     {
@@ -462,8 +462,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 47.18359375,
-      "encodeNs": 252.23828125,
-      "decodeNs": 284.515625,
+      "encodeNs": 193.73828125,
+      "decodeNs": 188.33203125,
       "sink": true
     },
     {
@@ -476,8 +476,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2692.78125,
-      "encodeNs": 47151.765625,
-      "decodeNs": 12223.734375,
+      "encodeNs": 35231.3984375,
+      "decodeNs": 8411.4375,
       "sink": true
     },
     {
@@ -490,8 +490,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 982.6875,
-      "encodeNs": 11011.9609375,
-      "decodeNs": 3489.17578125,
+      "encodeNs": 8642.16796875,
+      "decodeNs": 2558.95703125,
       "sink": true
     },
     {
@@ -504,8 +504,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 124.15625,
-      "encodeNs": 1805.24609375,
-      "decodeNs": 529.15625,
+      "encodeNs": 1431.265625,
+      "decodeNs": 306.265625,
       "sink": true
     },
     {
@@ -518,8 +518,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2692.78125,
-      "encodeNs": 55088.5703125,
-      "decodeNs": 13543.265625,
+      "encodeNs": 46170.875,
+      "decodeNs": 8759.01171875,
       "sink": true
     },
     {
@@ -532,8 +532,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 982.6875,
-      "encodeNs": 11047.07421875,
-      "decodeNs": 4124.6171875,
+      "encodeNs": 7916.28515625,
+      "decodeNs": 2846.22265625,
       "sink": true
     },
     {
@@ -546,8 +546,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 124.15625,
-      "encodeNs": 1822.45703125,
-      "decodeNs": 492.16015625,
+      "encodeNs": 1775.765625,
+      "decodeNs": 324.67578125,
       "sink": true
     },
     {
@@ -560,8 +560,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1642.18359375,
-      "encodeNs": 3469.94140625,
-      "decodeNs": 4295.14453125,
+      "encodeNs": 2837.46484375,
+      "decodeNs": 2783.421875,
       "sink": true
     },
     {
@@ -574,8 +574,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 698.19921875,
-      "encodeNs": 2941.39453125,
-      "decodeNs": 1983.29296875,
+      "encodeNs": 2413.33984375,
+      "decodeNs": 1542.7734375,
       "sink": true
     },
     {
@@ -588,8 +588,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 51.69921875,
-      "encodeNs": 240.37890625,
-      "decodeNs": 236.26171875,
+      "encodeNs": 174.14453125,
+      "decodeNs": 180.87890625,
       "sink": true
     },
     {
@@ -602,8 +602,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1708,
-      "encodeNs": 71811.48046875,
-      "decodeNs": 63297.359375,
+      "encodeNs": 55206.5078125,
+      "decodeNs": 41694.10546875,
       "sink": true
     },
     {
@@ -616,8 +616,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 672.7578125,
-      "encodeNs": 30092.9609375,
-      "decodeNs": 24808.703125,
+      "encodeNs": 23206.79296875,
+      "decodeNs": 15025.21875,
       "sink": true
     },
     {
@@ -630,8 +630,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 54.9140625,
-      "encodeNs": 2274.5,
-      "decodeNs": 1794.98828125,
+      "encodeNs": 1696.83984375,
+      "decodeNs": 1179.578125,
       "sink": true
     },
     {
@@ -644,8 +644,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2012.9765625,
-      "encodeNs": 34683.3203125,
-      "decodeNs": 9765.140625,
+      "encodeNs": 23642.34765625,
+      "decodeNs": 5409.0546875,
       "sink": true
     },
     {
@@ -658,8 +658,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 947.7578125,
-      "encodeNs": 11351.984375,
-      "decodeNs": 3147.1953125,
+      "encodeNs": 8266.62890625,
+      "decodeNs": 2059.89453125,
       "sink": true
     },
     {
@@ -672,8 +672,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 68.375,
-      "encodeNs": 838.41015625,
-      "decodeNs": 278.8984375,
+      "encodeNs": 641.84765625,
+      "decodeNs": 182.296875,
       "sink": true
     },
     {
@@ -686,8 +686,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 6367.4296875,
-      "encodeNs": 30736,
-      "decodeNs": 25701.21484375,
+      "encodeNs": 22771.39453125,
+      "decodeNs": 15368.69140625,
       "sink": true
     },
     {
@@ -700,8 +700,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1971.25390625,
-      "encodeNs": 14090.7734375,
-      "decodeNs": 10941.25,
+      "encodeNs": 10685.9765625,
+      "decodeNs": 6765.31640625,
       "sink": true
     },
     {
@@ -714,8 +714,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 197.48828125,
-      "encodeNs": 1706.6796875,
-      "decodeNs": 1136.9453125,
+      "encodeNs": 1278.22265625,
+      "decodeNs": 656.74609375,
       "sink": true
     },
     {
@@ -728,8 +728,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3950.98046875,
-      "encodeNs": 16958.515625,
-      "decodeNs": 20485.9375,
+      "encodeNs": 13957.97265625,
+      "decodeNs": 16181.7421875,
       "sink": true
     },
     {
@@ -742,8 +742,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 942.97265625,
-      "encodeNs": 4003.98828125,
-      "decodeNs": 5435.765625,
+      "encodeNs": 3220.6328125,
+      "decodeNs": 4109.9296875,
       "sink": true
     },
     {
@@ -756,8 +756,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 98.4609375,
-      "encodeNs": 420.0546875,
-      "decodeNs": 505.3671875,
+      "encodeNs": 342.109375,
+      "decodeNs": 394.4296875,
       "sink": true
     },
     {
@@ -770,8 +770,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 4260.01171875,
-      "encodeNs": 16091.78515625,
-      "decodeNs": 19773.63671875,
+      "encodeNs": 13452.26171875,
+      "decodeNs": 15335.0625,
       "sink": true
     },
     {
@@ -784,8 +784,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1174.953125,
-      "encodeNs": 3877.8828125,
-      "decodeNs": 5436.0703125,
+      "encodeNs": 2977.6015625,
+      "decodeNs": 4074.3671875,
       "sink": true
     },
     {
@@ -798,8 +798,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 116.5625,
-      "encodeNs": 372.3515625,
-      "decodeNs": 430.45703125,
+      "encodeNs": 293.58203125,
+      "decodeNs": 334.40625,
       "sink": true
     },
     {
@@ -812,8 +812,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1626.9765625,
-      "encodeNs": 9429.1171875,
-      "decodeNs": 11262.6953125,
+      "encodeNs": 7663.21484375,
+      "decodeNs": 7954.640625,
       "sink": true
     },
     {
@@ -826,8 +826,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 660.453125,
-      "encodeNs": 4724.8984375,
-      "decodeNs": 3319.6953125,
+      "encodeNs": 3571.36328125,
+      "decodeNs": 2341.6875,
       "sink": true
     },
     {
@@ -840,8 +840,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 47.2734375,
-      "encodeNs": 934.453125,
-      "decodeNs": 288.29296875,
+      "encodeNs": 583.55859375,
+      "decodeNs": 217.35546875,
       "sink": true
     },
     {
@@ -854,8 +854,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3965.58203125,
-      "encodeNs": 47647.5546875,
-      "decodeNs": 78121.671875,
+      "encodeNs": 36298.4765625,
+      "decodeNs": 45011.33203125,
       "sink": true
     },
     {
@@ -868,8 +868,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 962.17578125,
-      "encodeNs": 14430.9609375,
-      "decodeNs": 20755.52734375,
+      "encodeNs": 10447.8671875,
+      "decodeNs": 11755.12890625,
       "sink": true
     },
     {
@@ -882,8 +882,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 100.6328125,
-      "encodeNs": 2294.49609375,
-      "decodeNs": 2090.98046875,
+      "encodeNs": 1549.2734375,
+      "decodeNs": 1147.69921875,
       "sink": true
     },
     {
@@ -896,8 +896,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1659.9765625,
-      "encodeNs": 3265.08984375,
-      "decodeNs": 4116.85546875,
+      "encodeNs": 2035.29296875,
+      "decodeNs": 1774.328125,
       "sink": true
     },
     {
@@ -910,8 +910,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 606.625,
-      "encodeNs": 2050.53515625,
-      "decodeNs": 1370.39453125,
+      "encodeNs": 1199.07421875,
+      "decodeNs": 698.87890625,
       "sink": true
     },
     {
@@ -924,8 +924,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 49.2734375,
-      "encodeNs": 244.48828125,
-      "decodeNs": 125.35546875,
+      "encodeNs": 148.109375,
+      "decodeNs": 72.39453125,
       "sink": true
     },
     {
@@ -938,8 +938,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 923.328125,
-      "encodeNs": 2060.87109375,
-      "decodeNs": 1820.80859375,
+      "encodeNs": 1541.08984375,
+      "decodeNs": 1090.0546875,
       "sink": true
     },
     {
@@ -952,8 +952,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 277.55859375,
-      "encodeNs": 2062.3359375,
-      "decodeNs": 529.55078125,
+      "encodeNs": 1264.390625,
+      "decodeNs": 413.60546875,
       "sink": true
     },
     {
@@ -977,8 +977,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 991.9140625,
-      "encodeNs": 1851.02734375,
-      "decodeNs": 1765.6484375,
+      "encodeNs": 1439.47265625,
+      "decodeNs": 1056.5234375,
       "sink": true
     },
     {
@@ -991,8 +991,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 304.76171875,
-      "encodeNs": 1975.09765625,
-      "decodeNs": 516.91796875,
+      "encodeNs": 1137.87109375,
+      "decodeNs": 400,
       "sink": true
     },
     {
@@ -1005,8 +1005,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 30.1484375,
-      "encodeNs": 217.4453125,
-      "decodeNs": 100.34765625,
+      "encodeNs": 101.91015625,
+      "decodeNs": 56.69921875,
       "sink": true
     },
     {
@@ -1019,8 +1019,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 4166.93359375,
-      "encodeNs": 40182.515625,
-      "decodeNs": 129288.75390625,
+      "encodeNs": 31742.3203125,
+      "decodeNs": 79368.33984375,
       "sink": true
     },
     {
@@ -1033,8 +1033,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1159.89453125,
-      "encodeNs": 9640.78515625,
-      "decodeNs": 33525.625,
+      "encodeNs": 7264.08203125,
+      "decodeNs": 21715.7890625,
       "sink": true
     },
     {
@@ -1047,8 +1047,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 116.19921875,
-      "encodeNs": 1764.625,
-      "decodeNs": 3476.31640625,
+      "encodeNs": 1461.6953125,
+      "decodeNs": 2210.078125,
       "sink": true
     },
     {
@@ -1061,8 +1061,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3782.94921875,
-      "encodeNs": 27947.796875,
-      "decodeNs": 26863.73046875,
+      "encodeNs": 23212.10546875,
+      "decodeNs": 20646.4765625,
       "sink": true
     },
     {
@@ -1075,8 +1075,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 924.42578125,
-      "encodeNs": 6317.1015625,
-      "decodeNs": 6465.48828125,
+      "encodeNs": 5216.65234375,
+      "decodeNs": 5072.51171875,
       "sink": true
     },
     {
@@ -1089,8 +1089,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 96.19921875,
-      "encodeNs": 975.85546875,
-      "decodeNs": 701.2734375,
+      "encodeNs": 777.58984375,
+      "decodeNs": 556.79296875,
       "sink": true
     },
     {
@@ -1103,8 +1103,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 3782.94921875,
-      "encodeNs": 18869.671875,
-      "decodeNs": 26324.31640625,
+      "encodeNs": 15496.25,
+      "decodeNs": 18141.12109375,
       "sink": true
     },
     {
@@ -1117,8 +1117,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 924.42578125,
-      "encodeNs": 4685.93359375,
-      "decodeNs": 5908.6796875,
+      "encodeNs": 3724.87890625,
+      "decodeNs": 4355.3125,
       "sink": true
     },
     {
@@ -1131,8 +1131,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 96.19921875,
-      "encodeNs": 501.42578125,
-      "decodeNs": 436.421875,
+      "encodeNs": 399.4765625,
+      "decodeNs": 344.40625,
       "sink": true
     },
     {
@@ -1145,8 +1145,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2018.109375,
-      "encodeNs": 12686.30859375,
-      "decodeNs": 5344.7890625,
+      "encodeNs": 10165.6171875,
+      "decodeNs": 4286.9140625,
       "sink": true
     },
     {
@@ -1159,8 +1159,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 649.74609375,
-      "encodeNs": 5480.31640625,
-      "decodeNs": 1997.47265625,
+      "encodeNs": 4307,
+      "decodeNs": 1638.4609375,
       "sink": true
     },
     {
@@ -1173,8 +1173,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 56.62890625,
-      "encodeNs": 429.84375,
-      "decodeNs": 202.96484375,
+      "encodeNs": 345.59375,
+      "decodeNs": 159.73828125,
       "sink": true
     },
     {
@@ -1187,8 +1187,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 4166.93359375,
-      "encodeNs": 45069.2265625,
-      "decodeNs": 32602.13671875,
+      "encodeNs": 33838.58984375,
+      "decodeNs": 25037.50390625,
       "sink": true
     },
     {
@@ -1201,8 +1201,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1159.89453125,
-      "encodeNs": 10707.16796875,
-      "decodeNs": 6068.0625,
+      "encodeNs": 8276.46875,
+      "decodeNs": 4697.64453125,
       "sink": true
     },
     {
@@ -1215,8 +1215,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 116.19921875,
-      "encodeNs": 971.5234375,
-      "decodeNs": 729.0078125,
+      "encodeNs": 781.5703125,
+      "decodeNs": 562.72265625,
       "sink": true
     },
     {
@@ -1229,8 +1229,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1628.9765625,
-      "encodeNs": 10560.171875,
-      "decodeNs": 8594.296875,
+      "encodeNs": 7746.48046875,
+      "decodeNs": 4421.7421875,
       "sink": true
     },
     {
@@ -1243,8 +1243,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 692.3671875,
-      "encodeNs": 5323.984375,
-      "decodeNs": 2660.32421875,
+      "encodeNs": 4237.2578125,
+      "decodeNs": 1747.19921875,
       "sink": true
     },
     {
@@ -1257,8 +1257,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 48.375,
-      "encodeNs": 498.53125,
-      "decodeNs": 223.87890625,
+      "encodeNs": 335.7578125,
+      "decodeNs": 140.34375,
       "sink": true
     },
     {
@@ -1271,8 +1271,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2024.0703125,
-      "encodeNs": 8221.79296875,
-      "decodeNs": 10153.8984375,
+      "encodeNs": 6645.73828125,
+      "decodeNs": 6796.5390625,
       "sink": true
     },
     {
@@ -1285,8 +1285,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 690.671875,
-      "encodeNs": 3368.87109375,
-      "decodeNs": 2460.4296875,
+      "encodeNs": 2804.3359375,
+      "decodeNs": 1457.01953125,
       "sink": true
     },
     {
@@ -1299,8 +1299,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 54.80859375,
-      "encodeNs": 395.2421875,
-      "decodeNs": 261.44140625,
+      "encodeNs": 315.40234375,
+      "decodeNs": 183.82421875,
       "sink": true
     },
     {
@@ -1313,8 +1313,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2024.0703125,
-      "encodeNs": 27507.109375,
-      "decodeNs": 25007.421875,
+      "encodeNs": 22523.0625,
+      "decodeNs": 20716.234375,
       "sink": true
     },
     {
@@ -1327,8 +1327,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 690.671875,
-      "encodeNs": 11318.3828125,
-      "decodeNs": 6415.26171875,
+      "encodeNs": 8723.39453125,
+      "decodeNs": 5252.4296875,
       "sink": true
     },
     {
@@ -1341,8 +1341,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 54.80859375,
-      "encodeNs": 1698.9296875,
-      "decodeNs": 730.98828125,
+      "encodeNs": 1092.8203125,
+      "decodeNs": 575.37890625,
       "sink": true
     },
     {
@@ -1355,8 +1355,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2024.0703125,
-      "encodeNs": 12931.71875,
-      "decodeNs": 9242.64453125,
+      "encodeNs": 9694.2421875,
+      "decodeNs": 7288.34765625,
       "sink": true
     },
     {
@@ -1369,8 +1369,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 690.671875,
-      "encodeNs": 4813.71875,
-      "decodeNs": 2800.21875,
+      "encodeNs": 4028.0703125,
+      "decodeNs": 2268.05078125,
       "sink": true
     },
     {
@@ -1383,8 +1383,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 54.80859375,
-      "encodeNs": 333.02734375,
-      "decodeNs": 261.0078125,
+      "encodeNs": 278.609375,
+      "decodeNs": 212.99609375,
       "sink": true
     },
     {
@@ -1397,8 +1397,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1638.18359375,
-      "encodeNs": 148623.0625,
-      "decodeNs": 91477.68359375,
+      "encodeNs": 110226.8046875,
+      "decodeNs": 55955.4609375,
       "sink": true
     },
     {
@@ -1411,8 +1411,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 596.2578125,
-      "encodeNs": 55469.38671875,
-      "decodeNs": 34868.6328125,
+      "encodeNs": 38874.48828125,
+      "decodeNs": 20536.21875,
       "sink": true
     },
     {
@@ -1425,8 +1425,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 50.375,
-      "encodeNs": 3541.7578125,
-      "decodeNs": 4107.8359375,
+      "encodeNs": 2641.83984375,
+      "decodeNs": 2373.796875,
       "sink": true
     },
     {
@@ -1439,8 +1439,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1628.9765625,
-      "encodeNs": 7332.765625,
-      "decodeNs": 7654.96875,
+      "encodeNs": 6131.73046875,
+      "decodeNs": 3541.57421875,
       "sink": true
     },
     {
@@ -1453,8 +1453,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 658.5703125,
-      "encodeNs": 3513.5390625,
-      "decodeNs": 2336.51171875,
+      "encodeNs": 2966.69140625,
+      "decodeNs": 1455.18359375,
       "sink": true
     },
     {
@@ -1467,8 +1467,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 48.546875,
-      "encodeNs": 239.078125,
-      "decodeNs": 208.44921875,
+      "encodeNs": 202.953125,
+      "decodeNs": 136.3203125,
       "sink": true
     },
     {
@@ -1481,8 +1481,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 2354.640625,
-      "encodeNs": 4983.1875,
-      "decodeNs": 5823.0703125,
+      "encodeNs": 3456.50390625,
+      "decodeNs": 3375.12890625,
       "sink": true
     },
     {
@@ -1495,8 +1495,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 698.53125,
-      "encodeNs": 3118.1015625,
-      "decodeNs": 1474.515625,
+      "encodeNs": 2230.9375,
+      "decodeNs": 859.0859375,
       "sink": true
     },
     {
@@ -1509,8 +1509,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 65.28125,
-      "encodeNs": 534.3984375,
-      "decodeNs": 197.95703125,
+      "encodeNs": 372.66796875,
+      "decodeNs": 112.74609375,
       "sink": true
     },
     {
@@ -1523,8 +1523,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1637.18359375,
-      "encodeNs": 3905.44140625,
-      "decodeNs": 3612.78125,
+      "encodeNs": 3212.390625,
+      "decodeNs": 2776.25,
       "sink": true
     },
     {
@@ -1537,8 +1537,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 595.2578125,
-      "encodeNs": 2055.87890625,
-      "decodeNs": 1328.2109375,
+      "encodeNs": 1661.078125,
+      "decodeNs": 1014.7734375,
       "sink": true
     },
     {
@@ -1551,8 +1551,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 50.375,
-      "encodeNs": 199.27734375,
-      "decodeNs": 142.7578125,
+      "encodeNs": 156.875,
+      "decodeNs": 101.21484375,
       "sink": true
     },
     {
@@ -1565,8 +1565,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1628.9765625,
-      "encodeNs": 3591,
-      "decodeNs": 4817.71875,
+      "encodeNs": 2590.64453125,
+      "decodeNs": 2164.18359375,
       "sink": true
     },
     {
@@ -1579,8 +1579,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 692.3671875,
-      "encodeNs": 2040.65625,
-      "decodeNs": 1399.6796875,
+      "encodeNs": 1755.2890625,
+      "decodeNs": 793.30859375,
       "sink": true
     },
     {
@@ -1593,8 +1593,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 48.375,
-      "encodeNs": 192.65234375,
-      "decodeNs": 151.51953125,
+      "encodeNs": 145.01953125,
+      "decodeNs": 78.93359375,
       "sink": true
     },
     {
@@ -1607,8 +1607,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1704.18359375,
-      "encodeNs": 103097.42578125,
-      "decodeNs": 60568.046875,
+      "encodeNs": 66982.875,
+      "decodeNs": 38676.3046875,
       "sink": true
     },
     {
@@ -1621,8 +1621,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 701.3125,
-      "encodeNs": 34994.8984375,
-      "decodeNs": 30266.98828125,
+      "encodeNs": 26230.2890625,
+      "decodeNs": 18489.453125,
       "sink": true
     },
     {
@@ -1635,8 +1635,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 55.6171875,
-      "encodeNs": 3663.18359375,
-      "decodeNs": 2325.05078125,
+      "encodeNs": 2151.28125,
+      "decodeNs": 1492.01171875,
       "sink": true
     },
     {
@@ -1649,8 +1649,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1628.9765625,
-      "encodeNs": 39273.41015625,
-      "decodeNs": 10977.015625,
+      "encodeNs": 31544.9921875,
+      "decodeNs": 6796.51171875,
       "sink": true
     },
     {
@@ -1663,8 +1663,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 692.3671875,
-      "encodeNs": 9764.62109375,
-      "decodeNs": 3289.76171875,
+      "encodeNs": 7343.87890625,
+      "decodeNs": 2118.6484375,
       "sink": true
     },
     {
@@ -1677,8 +1677,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 48.375,
-      "encodeNs": 1078.98046875,
-      "decodeNs": 397.37109375,
+      "encodeNs": 743.1171875,
+      "decodeNs": 248.43359375,
       "sink": true
     },
     {
@@ -1691,8 +1691,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1714,
-      "encodeNs": 171195.2578125,
-      "decodeNs": 179127.48046875,
+      "encodeNs": 124361.4296875,
+      "decodeNs": 116692.3984375,
       "sink": true
     },
     {
@@ -1705,8 +1705,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 678.7578125,
-      "encodeNs": 78596.52734375,
-      "decodeNs": 81739.52734375,
+      "encodeNs": 54836.734375,
+      "decodeNs": 57229.578125,
       "sink": true
     },
     {
@@ -1719,8 +1719,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 60.9140625,
-      "encodeNs": 8496.64453125,
-      "decodeNs": 28306.4453125,
+      "encodeNs": 5788.21875,
+      "decodeNs": 19156.20703125,
       "sink": true
     },
     {
@@ -1733,8 +1733,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1640.18359375,
-      "encodeNs": 15918.22265625,
-      "decodeNs": 27615.1328125,
+      "encodeNs": 11668.82421875,
+      "decodeNs": 19780.53515625,
       "sink": true
     },
     {
@@ -1747,8 +1747,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 698.19921875,
-      "encodeNs": 11355.58984375,
-      "decodeNs": 15277.796875,
+      "encodeNs": 7377.7109375,
+      "decodeNs": 10236.359375,
       "sink": true
     },
     {
@@ -1761,8 +1761,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 53.375,
-      "encodeNs": 547.28515625,
-      "decodeNs": 1472.984375,
+      "encodeNs": 408.171875,
+      "decodeNs": 1129.66796875,
       "sink": true
     },
     {
@@ -1775,8 +1775,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 4741.58984375,
-      "encodeNs": 13933.73828125,
-      "decodeNs": 21981.94921875,
+      "encodeNs": 8159.13671875,
+      "decodeNs": 11341.9609375,
       "sink": true
     },
     {
@@ -1789,8 +1789,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 1340.75390625,
-      "encodeNs": 4698.89453125,
-      "decodeNs": 8251.08203125,
+      "encodeNs": 2725.39453125,
+      "decodeNs": 4295.62890625,
       "sink": true
     },
     {
@@ -1803,8 +1803,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 137.06640625,
-      "encodeNs": 1069.21875,
-      "decodeNs": 1218.9609375,
+      "encodeNs": 625.265625,
+      "decodeNs": 663.60546875,
       "sink": true
     },
     {
@@ -1817,8 +1817,8 @@
       "workload": "snapshot",
       "runtime": "node",
       "bytes": 1832.18359375,
-      "encodeNs": 82068.78515625,
-      "decodeNs": 26084.18359375,
+      "encodeNs": 56894.27734375,
+      "decodeNs": 17616.6640625,
       "sink": true
     },
     {
@@ -1831,8 +1831,8 @@
       "workload": "update",
       "runtime": "node",
       "bytes": 741.03125,
-      "encodeNs": 21062.4296875,
-      "decodeNs": 8560.1484375,
+      "encodeNs": 12293.8671875,
+      "decodeNs": 6058.78515625,
       "sink": true
     },
     {
@@ -1845,8 +1845,8 @@
       "workload": "input",
       "runtime": "node",
       "bytes": 59.0703125,
-      "encodeNs": 1619.94140625,
-      "decodeNs": 756.84375,
+      "encodeNs": 1389.76171875,
+      "decodeNs": 546.23828125,
       "sink": true
     },
     {
@@ -1859,8 +1859,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1633.85546875,
-      "encodeNs": 6747.0078125,
-      "decodeNs": 5029.15625,
+      "encodeNs": 5682.88671875,
+      "decodeNs": 4599.09765625,
       "sink": true
     },
     {
@@ -1873,8 +1873,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 691.796875,
-      "encodeNs": 3711.91796875,
-      "decodeNs": 3654.1640625,
+      "encodeNs": 3094.34375,
+      "decodeNs": 3122.30078125,
       "sink": true
     },
     {
@@ -1887,8 +1887,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 46.81640625,
-      "encodeNs": 122.33984375,
-      "decodeNs": 154.140625,
+      "encodeNs": 104.18359375,
+      "decodeNs": 126.52734375,
       "sink": true
     },
     {
@@ -1901,8 +1901,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1635.18359375,
-      "encodeNs": 6353.796875,
-      "decodeNs": 9189.859375,
+      "encodeNs": 5432.64453125,
+      "decodeNs": 5333.8828125,
       "sink": true
     },
     {
@@ -1915,8 +1915,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 693.19921875,
-      "encodeNs": 2922.9375,
-      "decodeNs": 2777.03125,
+      "encodeNs": 2404.34765625,
+      "decodeNs": 1452.4765625,
       "sink": true
     },
     {
@@ -1929,8 +1929,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 48.375,
-      "encodeNs": 391.5078125,
-      "decodeNs": 147.1015625,
+      "encodeNs": 321.82421875,
+      "decodeNs": 119.77734375,
       "sink": true
     },
     {
@@ -1943,8 +1943,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1832.18359375,
-      "encodeNs": 5084.16015625,
-      "decodeNs": 8758.375,
+      "encodeNs": 4282.4765625,
+      "decodeNs": 5418.57421875,
       "sink": true
     },
     {
@@ -1957,8 +1957,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 783.16796875,
-      "encodeNs": 2626.12890625,
-      "decodeNs": 2824.1171875,
+      "encodeNs": 2203.11328125,
+      "decodeNs": 1443.16796875,
       "sink": true
     },
     {
@@ -1971,8 +1971,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 62.109375,
-      "encodeNs": 127.8515625,
-      "decodeNs": 155.14453125,
+      "encodeNs": 106.34765625,
+      "decodeNs": 128.3515625,
       "sink": true
     },
     {
@@ -1985,8 +1985,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1832.18359375,
-      "encodeNs": 66710.88671875,
-      "decodeNs": 88485.3203125,
+      "encodeNs": 52088.2265625,
+      "decodeNs": 66655.6015625,
       "sink": true
     },
     {
@@ -1999,8 +1999,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 741.03125,
-      "encodeNs": 21817.62890625,
-      "decodeNs": 28982.15625,
+      "encodeNs": 16945.30859375,
+      "decodeNs": 21930.3828125,
       "sink": true
     },
     {
@@ -2013,8 +2013,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 59.0703125,
-      "encodeNs": 2287.09375,
-      "decodeNs": 3022.13671875,
+      "encodeNs": 1873.33203125,
+      "decodeNs": 2721.03125,
       "sink": true
     },
     {
@@ -2027,8 +2027,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 5276.90234375,
-      "encodeNs": 26471.046875,
-      "decodeNs": 77794.03515625,
+      "encodeNs": 22394.671875,
+      "decodeNs": 68739.89453125,
       "sink": true
     },
     {
@@ -2041,8 +2041,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1384.6875,
-      "encodeNs": 7736.421875,
-      "decodeNs": 12858.22265625,
+      "encodeNs": 6497.49609375,
+      "decodeNs": 10528.30859375,
       "sink": true
     },
     {
@@ -2055,8 +2055,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 140.4375,
-      "encodeNs": 761.2421875,
-      "decodeNs": 1332.21875,
+      "encodeNs": 639.00390625,
+      "decodeNs": 1111.546875,
       "sink": true
     },
     {
@@ -2069,8 +2069,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3806.50390625,
-      "encodeNs": 13228.33984375,
-      "decodeNs": 33239.27734375,
+      "encodeNs": 11303.3984375,
+      "decodeNs": 26618.85546875,
       "sink": true
     },
     {
@@ -2083,8 +2083,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 924.328125,
-      "encodeNs": 3766.4375,
-      "decodeNs": 5208.59765625,
+      "encodeNs": 3125.9296875,
+      "decodeNs": 4509.5390625,
       "sink": true
     },
     {
@@ -2097,8 +2097,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 96.19921875,
-      "encodeNs": 404.1171875,
-      "decodeNs": 916.2421875,
+      "encodeNs": 340.03125,
+      "decodeNs": 794.40625,
       "sink": true
     },
     {
@@ -2111,8 +2111,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2134.79296875,
-      "encodeNs": 10994.04296875,
-      "decodeNs": 6654.3828125,
+      "encodeNs": 9301.359375,
+      "decodeNs": 6248.4921875,
       "sink": true
     },
     {
@@ -2125,8 +2125,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 695.11328125,
-      "encodeNs": 3718.34765625,
-      "decodeNs": 3747.6875,
+      "encodeNs": 3103.98046875,
+      "decodeNs": 3427.97265625,
       "sink": true
     },
     {
@@ -2139,8 +2139,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 61.24609375,
-      "encodeNs": 320.97265625,
-      "decodeNs": 388.38671875,
+      "encodeNs": 271.21875,
+      "decodeNs": 334.90234375,
       "sink": true
     },
     {
@@ -2153,8 +2153,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3806.48046875,
-      "encodeNs": 1817171.3984375,
-      "decodeNs": 251270.640625,
+      "encodeNs": 1386760.63671875,
+      "decodeNs": 188283.23046875,
       "sink": true
     },
     {
@@ -2167,8 +2167,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 924.3125,
-      "encodeNs": 494863.65234375,
-      "decodeNs": 66847.265625,
+      "encodeNs": 289317.2265625,
+      "decodeNs": 41703.81640625,
       "sink": true
     },
     {
@@ -2181,8 +2181,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 96.19921875,
-      "encodeNs": 54622.1328125,
-      "decodeNs": 5174.48828125,
+      "encodeNs": 28621.86328125,
+      "decodeNs": 4126.875,
       "sink": true
     },
     {
@@ -2195,8 +2195,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3806.48046875,
-      "encodeNs": 68161.1328125,
-      "decodeNs": 94778.98828125,
+      "encodeNs": 48274.86328125,
+      "decodeNs": 71573.79296875,
       "sink": true
     },
     {
@@ -2209,8 +2209,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 924.3125,
-      "encodeNs": 21125.6953125,
-      "decodeNs": 21974.0390625,
+      "encodeNs": 14667.73828125,
+      "decodeNs": 14606.18359375,
       "sink": true
     },
     {
@@ -2223,8 +2223,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 96.19921875,
-      "encodeNs": 1570.265625,
-      "decodeNs": 1856.19921875,
+      "encodeNs": 1307.6875,
+      "decodeNs": 1535.84765625,
       "sink": true
     },
     {
@@ -2237,8 +2237,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2153.18359375,
-      "encodeNs": 35466.87109375,
-      "decodeNs": 63436.81640625,
+      "encodeNs": 28134.91796875,
+      "decodeNs": 52302.24609375,
       "sink": true
     },
     {
@@ -2251,8 +2251,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 356.43359375,
-      "encodeNs": 4818.26171875,
-      "decodeNs": 7176.23828125,
+      "encodeNs": 4083.7421875,
+      "decodeNs": 6232.21875,
       "sink": true
     },
     {
@@ -2276,8 +2276,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1581.28125,
-      "encodeNs": 11120.56640625,
-      "decodeNs": 8525.703125,
+      "encodeNs": 9301.66015625,
+      "decodeNs": 7583.92578125,
       "sink": true
     },
     {
@@ -2290,8 +2290,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 590.53515625,
-      "encodeNs": 3454.49609375,
-      "decodeNs": 2970.32421875,
+      "encodeNs": 2832.65234375,
+      "decodeNs": 2330.75,
       "sink": true
     },
     {
@@ -2304,8 +2304,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 47.18359375,
-      "encodeNs": 175.265625,
-      "decodeNs": 282.9375,
+      "encodeNs": 147.7109375,
+      "decodeNs": 234.3125,
       "sink": true
     },
     {
@@ -2318,8 +2318,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2692.78125,
-      "encodeNs": 15541.5703125,
-      "decodeNs": 7554.51171875,
+      "encodeNs": 12860.52734375,
+      "decodeNs": 6179.515625,
       "sink": true
     },
     {
@@ -2332,8 +2332,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 982.6875,
-      "encodeNs": 5078.140625,
-      "decodeNs": 2167.546875,
+      "encodeNs": 4058.3203125,
+      "decodeNs": 1794.0390625,
       "sink": true
     },
     {
@@ -2346,8 +2346,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 124.15625,
-      "encodeNs": 655.0625,
-      "decodeNs": 292.69921875,
+      "encodeNs": 557.03515625,
+      "decodeNs": 244.80078125,
       "sink": true
     },
     {
@@ -2360,8 +2360,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2692.78125,
-      "encodeNs": 15682.90234375,
-      "decodeNs": 9068.99609375,
+      "encodeNs": 13034.03515625,
+      "decodeNs": 7230.62890625,
       "sink": true
     },
     {
@@ -2374,8 +2374,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 982.6875,
-      "encodeNs": 4922.359375,
-      "decodeNs": 2778.61328125,
+      "encodeNs": 4186.2265625,
+      "decodeNs": 2223.17578125,
       "sink": true
     },
     {
@@ -2388,8 +2388,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 124.15625,
-      "encodeNs": 655.22265625,
-      "decodeNs": 354.6015625,
+      "encodeNs": 556.34765625,
+      "decodeNs": 302.4375,
       "sink": true
     },
     {
@@ -2402,8 +2402,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1642.18359375,
-      "encodeNs": 2325.21484375,
-      "decodeNs": 4125.56640625,
+      "encodeNs": 2212.8359375,
+      "decodeNs": 3666.90234375,
       "sink": true
     },
     {
@@ -2416,8 +2416,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 698.19921875,
-      "encodeNs": 2051.3671875,
-      "decodeNs": 1092.6875,
+      "encodeNs": 1500.70703125,
+      "decodeNs": 916.234375,
       "sink": true
     },
     {
@@ -2430,8 +2430,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 51.69921875,
-      "encodeNs": 209.859375,
-      "decodeNs": 181.34765625,
+      "encodeNs": 178.34765625,
+      "decodeNs": 151.6953125,
       "sink": true
     },
     {
@@ -2444,8 +2444,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1708,
-      "encodeNs": 27675.71875,
-      "decodeNs": 26471.41796875,
+      "encodeNs": 19429.9921875,
+      "decodeNs": 19929.75,
       "sink": true
     },
     {
@@ -2458,8 +2458,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 672.7578125,
-      "encodeNs": 10444.9140625,
-      "decodeNs": 7191.15234375,
+      "encodeNs": 7882.76953125,
+      "decodeNs": 5269.34765625,
       "sink": true
     },
     {
@@ -2472,8 +2472,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 54.9140625,
-      "encodeNs": 719.3046875,
-      "decodeNs": 447.56640625,
+      "encodeNs": 583.95703125,
+      "decodeNs": 390.2109375,
       "sink": true
     },
     {
@@ -2486,8 +2486,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2012.9765625,
-      "encodeNs": 24237.55859375,
-      "decodeNs": 10427.8984375,
+      "encodeNs": 16364.66796875,
+      "decodeNs": 9567.8984375,
       "sink": true
     },
     {
@@ -2500,8 +2500,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 947.7578125,
-      "encodeNs": 7146.75390625,
-      "decodeNs": 2910.4375,
+      "encodeNs": 4352.125,
+      "decodeNs": 2630.7421875,
       "sink": true
     },
     {
@@ -2514,8 +2514,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 68.375,
-      "encodeNs": 508.2265625,
-      "decodeNs": 204.56640625,
+      "encodeNs": 414.1328125,
+      "decodeNs": 140.5078125,
       "sink": true
     },
     {
@@ -2528,8 +2528,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 6367.4296875,
-      "encodeNs": 10560.640625,
-      "decodeNs": 10505.0390625,
+      "encodeNs": 10463.6640625,
+      "decodeNs": 10068.546875,
       "sink": true
     },
     {
@@ -2542,8 +2542,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1971.25390625,
-      "encodeNs": 5040.87109375,
-      "decodeNs": 3580.68359375,
+      "encodeNs": 4762.18359375,
+      "decodeNs": 3192.77734375,
       "sink": true
     },
     {
@@ -2556,8 +2556,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 197.48828125,
-      "encodeNs": 451.828125,
-      "decodeNs": 363.83984375,
+      "encodeNs": 396.72265625,
+      "decodeNs": 311.89453125,
       "sink": true
     },
     {
@@ -2570,8 +2570,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3950.98046875,
-      "encodeNs": 15316.4921875,
-      "decodeNs": 21548.78125,
+      "encodeNs": 12793.2109375,
+      "decodeNs": 17089.13671875,
       "sink": true
     },
     {
@@ -2584,8 +2584,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 942.97265625,
-      "encodeNs": 3362.046875,
-      "decodeNs": 4665.89453125,
+      "encodeNs": 2753.2265625,
+      "decodeNs": 3898.21484375,
       "sink": true
     },
     {
@@ -2598,8 +2598,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 98.4609375,
-      "encodeNs": 343.3203125,
-      "decodeNs": 421.04296875,
+      "encodeNs": 292.9609375,
+      "decodeNs": 356.921875,
       "sink": true
     },
     {
@@ -2612,8 +2612,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 4260.01171875,
-      "encodeNs": 16056.015625,
-      "decodeNs": 19955.578125,
+      "encodeNs": 13181.8203125,
+      "decodeNs": 16063.35546875,
       "sink": true
     },
     {
@@ -2626,8 +2626,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1174.953125,
-      "encodeNs": 3889.6484375,
-      "decodeNs": 4544.76171875,
+      "encodeNs": 3226.68359375,
+      "decodeNs": 3618.57421875,
       "sink": true
     },
     {
@@ -2640,8 +2640,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 116.5625,
-      "encodeNs": 397.26953125,
-      "decodeNs": 362.984375,
+      "encodeNs": 333.609375,
+      "decodeNs": 329.7734375,
       "sink": true
     },
     {
@@ -2654,8 +2654,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1626.9765625,
-      "encodeNs": 6191.30859375,
-      "decodeNs": 10396.53125,
+      "encodeNs": 5659.28515625,
+      "decodeNs": 5760.3515625,
       "sink": true
     },
     {
@@ -2668,8 +2668,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 660.453125,
-      "encodeNs": 3171.75,
-      "decodeNs": 3358.16796875,
+      "encodeNs": 2635.1796875,
+      "decodeNs": 1859.140625,
       "sink": true
     },
     {
@@ -2682,8 +2682,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 47.2734375,
-      "encodeNs": 606.29296875,
-      "decodeNs": 451.4765625,
+      "encodeNs": 513.19140625,
+      "decodeNs": 371.59375,
       "sink": true
     },
     {
@@ -2696,8 +2696,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3965.58203125,
-      "encodeNs": 37038.81640625,
-      "decodeNs": 76075.62890625,
+      "encodeNs": 31817.0234375,
+      "decodeNs": 60280.79296875,
       "sink": true
     },
     {
@@ -2710,8 +2710,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 962.17578125,
-      "encodeNs": 12174.375,
-      "decodeNs": 18467.36328125,
+      "encodeNs": 8574.89453125,
+      "decodeNs": 13771.08984375,
       "sink": true
     },
     {
@@ -2724,8 +2724,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 100.6328125,
-      "encodeNs": 1098.7265625,
-      "decodeNs": 1652.30078125,
+      "encodeNs": 885.26171875,
+      "decodeNs": 1395.1328125,
       "sink": true
     },
     {
@@ -2738,8 +2738,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1659.9765625,
-      "encodeNs": 1943.51953125,
-      "decodeNs": 4012.8828125,
+      "encodeNs": 1080.28515625,
+      "decodeNs": 2116.85546875,
       "sink": true
     },
     {
@@ -2752,8 +2752,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 606.625,
-      "encodeNs": 1163.421875,
-      "decodeNs": 921.93359375,
+      "encodeNs": 765.1171875,
+      "decodeNs": 509.90234375,
       "sink": true
     },
     {
@@ -2766,8 +2766,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 49.2734375,
-      "encodeNs": 100.72265625,
-      "decodeNs": 100.80078125,
+      "encodeNs": 73.28125,
+      "decodeNs": 52.96484375,
       "sink": true
     },
     {
@@ -2780,8 +2780,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 923.328125,
-      "encodeNs": 1155.9140625,
-      "decodeNs": 2774.99609375,
+      "encodeNs": 865.65234375,
+      "decodeNs": 1531.01171875,
       "sink": true
     },
     {
@@ -2794,8 +2794,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 277.55859375,
-      "encodeNs": 916.7890625,
-      "decodeNs": 469.390625,
+      "encodeNs": 711.21875,
+      "decodeNs": 358.58984375,
       "sink": true
     },
     {
@@ -2819,8 +2819,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 991.9140625,
-      "encodeNs": 1101.375,
-      "decodeNs": 2803.25390625,
+      "encodeNs": 759.88671875,
+      "decodeNs": 1518.90234375,
       "sink": true
     },
     {
@@ -2833,8 +2833,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 304.76171875,
-      "encodeNs": 821.87109375,
-      "decodeNs": 389.88671875,
+      "encodeNs": 685.6484375,
+      "decodeNs": 346.984375,
       "sink": true
     },
     {
@@ -2847,8 +2847,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 30.1484375,
-      "encodeNs": 89.3828125,
-      "decodeNs": 61.609375,
+      "encodeNs": 67.6015625,
+      "decodeNs": 44.86328125,
       "sink": true
     },
     {
@@ -2861,8 +2861,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 4166.93359375,
-      "encodeNs": 34128.87109375,
-      "decodeNs": 55451.8125,
+      "encodeNs": 28052.23046875,
+      "decodeNs": 45012.80859375,
       "sink": true
     },
     {
@@ -2875,8 +2875,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1159.89453125,
-      "encodeNs": 7431.9375,
-      "decodeNs": 13199.08984375,
+      "encodeNs": 6334.05078125,
+      "decodeNs": 11578.00390625,
       "sink": true
     },
     {
@@ -2889,8 +2889,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 116.19921875,
-      "encodeNs": 958.68359375,
-      "decodeNs": 1359.421875,
+      "encodeNs": 785.26171875,
+      "decodeNs": 1156.73828125,
       "sink": true
     },
     {
@@ -2903,8 +2903,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3782.94921875,
-      "encodeNs": 18421.5390625,
-      "decodeNs": 35195.85546875,
+      "encodeNs": 15478.33203125,
+      "decodeNs": 29361.7734375,
       "sink": true
     },
     {
@@ -2917,8 +2917,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 924.42578125,
-      "encodeNs": 5403.7421875,
-      "decodeNs": 6469.09375,
+      "encodeNs": 4582.04296875,
+      "decodeNs": 5228.8984375,
       "sink": true
     },
     {
@@ -2931,8 +2931,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 96.19921875,
-      "encodeNs": 436.89453125,
-      "decodeNs": 606.125,
+      "encodeNs": 367.6640625,
+      "decodeNs": 522.91796875,
       "sink": true
     },
     {
@@ -2945,8 +2945,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 3782.94921875,
-      "encodeNs": 15698.96484375,
-      "decodeNs": 30368.63671875,
+      "encodeNs": 12882.17578125,
+      "decodeNs": 24737.875,
       "sink": true
     },
     {
@@ -2959,8 +2959,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 924.42578125,
-      "encodeNs": 4599.15234375,
-      "decodeNs": 4707.8125,
+      "encodeNs": 3839.15234375,
+      "decodeNs": 4115.89453125,
       "sink": true
     },
     {
@@ -2973,8 +2973,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 96.19921875,
-      "encodeNs": 505.11328125,
-      "decodeNs": 492.41015625,
+      "encodeNs": 431.68359375,
+      "decodeNs": 402.62890625,
       "sink": true
     },
     {
@@ -2987,8 +2987,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2018.109375,
-      "encodeNs": 13292.20703125,
-      "decodeNs": 6185.99609375,
+      "encodeNs": 10942.7265625,
+      "decodeNs": 5684.0703125,
       "sink": true
     },
     {
@@ -3001,8 +3001,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 649.74609375,
-      "encodeNs": 4510.3046875,
-      "decodeNs": 3745.34765625,
+      "encodeNs": 3888.21875,
+      "decodeNs": 3744.0390625,
       "sink": true
     },
     {
@@ -3015,8 +3015,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 56.62890625,
-      "encodeNs": 445.33203125,
-      "decodeNs": 336.421875,
+      "encodeNs": 373.640625,
+      "decodeNs": 288.1171875,
       "sink": true
     },
     {
@@ -3029,8 +3029,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 4166.93359375,
-      "encodeNs": 40594.1875,
-      "decodeNs": 18546.76953125,
+      "encodeNs": 35406.05859375,
+      "decodeNs": 15387.59375,
       "sink": true
     },
     {
@@ -3043,8 +3043,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1159.89453125,
-      "encodeNs": 9704.20703125,
-      "decodeNs": 3065.45703125,
+      "encodeNs": 7378.28125,
+      "decodeNs": 2638.8515625,
       "sink": true
     },
     {
@@ -3057,8 +3057,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 116.19921875,
-      "encodeNs": 881.2265625,
-      "decodeNs": 383.9453125,
+      "encodeNs": 747.26171875,
+      "decodeNs": 348.74609375,
       "sink": true
     },
     {
@@ -3071,8 +3071,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1628.9765625,
-      "encodeNs": 8124.74609375,
-      "decodeNs": 7638.26953125,
+      "encodeNs": 6827.8125,
+      "decodeNs": 5651.90625,
       "sink": true
     },
     {
@@ -3085,8 +3085,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 692.3671875,
-      "encodeNs": 3892.84375,
-      "decodeNs": 1913.88671875,
+      "encodeNs": 3190.46484375,
+      "decodeNs": 1643.53515625,
       "sink": true
     },
     {
@@ -3099,8 +3099,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 48.375,
-      "encodeNs": 279.46484375,
-      "decodeNs": 202.87109375,
+      "encodeNs": 238.8125,
+      "decodeNs": 176.90625,
       "sink": true
     },
     {
@@ -3113,8 +3113,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2024.0703125,
-      "encodeNs": 4419.171875,
-      "decodeNs": 9349.94921875,
+      "encodeNs": 3701.81640625,
+      "decodeNs": 6618.18359375,
       "sink": true
     },
     {
@@ -3127,8 +3127,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 690.671875,
-      "encodeNs": 1872.953125,
-      "decodeNs": 1874.21875,
+      "encodeNs": 1584.69921875,
+      "decodeNs": 1550.39453125,
       "sink": true
     },
     {
@@ -3141,8 +3141,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 54.80859375,
-      "encodeNs": 216.02734375,
-      "decodeNs": 217.01171875,
+      "encodeNs": 174.5625,
+      "decodeNs": 184.32421875,
       "sink": true
     },
     {
@@ -3155,8 +3155,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2024.0703125,
-      "encodeNs": 25855.30859375,
-      "decodeNs": 27086.22265625,
+      "encodeNs": 18591.01953125,
+      "decodeNs": 21043.90234375,
       "sink": true
     },
     {
@@ -3169,8 +3169,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 690.671875,
-      "encodeNs": 8414.01171875,
-      "decodeNs": 6042.5546875,
+      "encodeNs": 7063.93359375,
+      "decodeNs": 5058.3828125,
       "sink": true
     },
     {
@@ -3183,8 +3183,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 54.80859375,
-      "encodeNs": 807.09375,
-      "decodeNs": 569.88671875,
+      "encodeNs": 674.26953125,
+      "decodeNs": 493.296875,
       "sink": true
     },
     {
@@ -3197,8 +3197,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2024.0703125,
-      "encodeNs": 7619.875,
-      "decodeNs": 10687.32421875,
+      "encodeNs": 6401.12890625,
+      "decodeNs": 7207.59375,
       "sink": true
     },
     {
@@ -3211,8 +3211,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 690.671875,
-      "encodeNs": 3592.18359375,
-      "decodeNs": 2849.76171875,
+      "encodeNs": 2873.1484375,
+      "decodeNs": 2270.3125,
       "sink": true
     },
     {
@@ -3225,8 +3225,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 54.80859375,
-      "encodeNs": 330.8515625,
-      "decodeNs": 174.41015625,
+      "encodeNs": 262.46875,
+      "decodeNs": 149.5703125,
       "sink": true
     },
     {
@@ -3239,8 +3239,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1638.18359375,
-      "encodeNs": 39387.27734375,
-      "decodeNs": 39193.01953125,
+      "encodeNs": 30164.20703125,
+      "decodeNs": 30669.20703125,
       "sink": true
     },
     {
@@ -3253,8 +3253,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 596.2578125,
-      "encodeNs": 19275.36328125,
-      "decodeNs": 12757.90234375,
+      "encodeNs": 15061.83203125,
+      "decodeNs": 10247.30859375,
       "sink": true
     },
     {
@@ -3267,8 +3267,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 50.375,
-      "encodeNs": 1080.3984375,
-      "decodeNs": 1413.21484375,
+      "encodeNs": 902.640625,
+      "decodeNs": 1171.49609375,
       "sink": true
     },
     {
@@ -3281,8 +3281,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1628.9765625,
-      "encodeNs": 8522.47265625,
-      "decodeNs": 4103.60546875,
+      "encodeNs": 7259.6953125,
+      "decodeNs": 3492.875,
       "sink": true
     },
     {
@@ -3295,8 +3295,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 658.5703125,
-      "encodeNs": 2992.9375,
-      "decodeNs": 993.640625,
+      "encodeNs": 2418.5859375,
+      "decodeNs": 815.46484375,
       "sink": true
     },
     {
@@ -3309,8 +3309,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 48.546875,
-      "encodeNs": 258.26171875,
-      "decodeNs": 110.796875,
+      "encodeNs": 216.15234375,
+      "decodeNs": 92.39453125,
       "sink": true
     },
     {
@@ -3323,8 +3323,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 2354.640625,
-      "encodeNs": 4045.33203125,
-      "decodeNs": 6384.6875,
+      "encodeNs": 3140.05078125,
+      "decodeNs": 5157.79296875,
       "sink": true
     },
     {
@@ -3337,8 +3337,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 698.53125,
-      "encodeNs": 1870.12890625,
-      "decodeNs": 1596.8828125,
+      "encodeNs": 1594.328125,
+      "decodeNs": 1405.05859375,
       "sink": true
     },
     {
@@ -3351,8 +3351,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 65.28125,
-      "encodeNs": 181.890625,
-      "decodeNs": 235.921875,
+      "encodeNs": 150.13671875,
+      "decodeNs": 193.9765625,
       "sink": true
     },
     {
@@ -3365,8 +3365,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1637.18359375,
-      "encodeNs": 2000.52734375,
-      "decodeNs": 6077.2890625,
+      "encodeNs": 1736.52734375,
+      "decodeNs": 5031.1953125,
       "sink": true
     },
     {
@@ -3379,8 +3379,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 595.2578125,
-      "encodeNs": 1086.37890625,
-      "decodeNs": 1729.1875,
+      "encodeNs": 908.77734375,
+      "decodeNs": 1478.625,
       "sink": true
     },
     {
@@ -3393,8 +3393,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 50.375,
-      "encodeNs": 117.63671875,
-      "decodeNs": 145.015625,
+      "encodeNs": 103.29296875,
+      "decodeNs": 123.265625,
       "sink": true
     },
     {
@@ -3407,8 +3407,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1628.9765625,
-      "encodeNs": 2536.6484375,
-      "decodeNs": 3700.55859375,
+      "encodeNs": 2089.296875,
+      "decodeNs": 3052.28125,
       "sink": true
     },
     {
@@ -3421,8 +3421,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 692.3671875,
-      "encodeNs": 1305.7109375,
-      "decodeNs": 1099.95703125,
+      "encodeNs": 1078.05859375,
+      "decodeNs": 926.10546875,
       "sink": true
     },
     {
@@ -3435,8 +3435,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 48.375,
-      "encodeNs": 93.78515625,
-      "decodeNs": 112.3359375,
+      "encodeNs": 78.8828125,
+      "decodeNs": 95.29296875,
       "sink": true
     },
     {
@@ -3449,8 +3449,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1704.18359375,
-      "encodeNs": 34858.63671875,
-      "decodeNs": 37193.078125,
+      "encodeNs": 30004.890625,
+      "decodeNs": 31493.53515625,
       "sink": true
     },
     {
@@ -3463,8 +3463,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 701.3125,
-      "encodeNs": 18135.0703125,
-      "decodeNs": 17884.890625,
+      "encodeNs": 15371.51953125,
+      "decodeNs": 15325.8828125,
       "sink": true
     },
     {
@@ -3477,8 +3477,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 55.6171875,
-      "encodeNs": 1430.078125,
-      "decodeNs": 1413.06640625,
+      "encodeNs": 1194.453125,
+      "decodeNs": 1193.1484375,
       "sink": true
     },
     {
@@ -3491,8 +3491,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1628.9765625,
-      "encodeNs": 16973.46875,
-      "decodeNs": 17224.3203125,
+      "encodeNs": 14837.31640625,
+      "decodeNs": 13981.94921875,
       "sink": true
     },
     {
@@ -3505,8 +3505,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 692.3671875,
-      "encodeNs": 3981.54296875,
-      "decodeNs": 2671.48828125,
+      "encodeNs": 3141.328125,
+      "decodeNs": 2189.1640625,
       "sink": true
     },
     {
@@ -3519,8 +3519,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 48.375,
-      "encodeNs": 407.74609375,
-      "decodeNs": 313.46875,
+      "encodeNs": 337.7421875,
+      "decodeNs": 262.21875,
       "sink": true
     },
     {
@@ -3533,8 +3533,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1714,
-      "encodeNs": 175041.046875,
-      "decodeNs": 151055.7734375,
+      "encodeNs": 121905.13671875,
+      "decodeNs": 100210.9453125,
       "sink": true
     },
     {
@@ -3547,8 +3547,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 678.7578125,
-      "encodeNs": 65232.05859375,
-      "decodeNs": 54785.69140625,
+      "encodeNs": 45300.3125,
+      "decodeNs": 35024.74609375,
       "sink": true
     },
     {
@@ -3561,8 +3561,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 60.9140625,
-      "encodeNs": 7372.73828125,
-      "decodeNs": 6525.265625,
+      "encodeNs": 4757.109375,
+      "decodeNs": 6179.50390625,
       "sink": true
     },
     {
@@ -3575,8 +3575,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1640.18359375,
-      "encodeNs": 30512.359375,
-      "decodeNs": 35005.2265625,
+      "encodeNs": 21611.00390625,
+      "decodeNs": 25548.0625,
       "sink": true
     },
     {
@@ -3589,8 +3589,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 698.19921875,
-      "encodeNs": 9094.34765625,
-      "decodeNs": 11489.67578125,
+      "encodeNs": 6395.79296875,
+      "decodeNs": 8060.68359375,
       "sink": true
     },
     {
@@ -3603,8 +3603,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 53.375,
-      "encodeNs": 729.38671875,
-      "decodeNs": 1281.46875,
+      "encodeNs": 617.21875,
+      "decodeNs": 1030.33203125,
       "sink": true
     },
     {
@@ -3617,8 +3617,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 5077.57421875,
-      "encodeNs": 48175.7890625,
-      "decodeNs": 14165.16796875,
+      "encodeNs": 41737.484375,
+      "decodeNs": 11911.9453125,
       "sink": true
     },
     {
@@ -3631,8 +3631,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 1592.56640625,
-      "encodeNs": 15024.93359375,
-      "decodeNs": 4268.41015625,
+      "encodeNs": 12056.5625,
+      "decodeNs": 3585.61328125,
       "sink": true
     },
     {
@@ -3645,8 +3645,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 174.94140625,
-      "encodeNs": 1709.390625,
-      "decodeNs": 1123.84375,
+      "encodeNs": 1437.72265625,
+      "decodeNs": 953.125,
       "sink": true
     },
     {
@@ -3659,8 +3659,8 @@
       "workload": "snapshot",
       "runtime": "bun",
       "bytes": 1832.18359375,
-      "encodeNs": 36452.1796875,
-      "decodeNs": 45489.125,
+      "encodeNs": 27757.4296875,
+      "decodeNs": 33142.34375,
       "sink": true
     },
     {
@@ -3673,8 +3673,8 @@
       "workload": "update",
       "runtime": "bun",
       "bytes": 741.03125,
-      "encodeNs": 13762.8828125,
-      "decodeNs": 14179.8984375,
+      "encodeNs": 10244.6875,
+      "decodeNs": 10495.90625,
       "sink": true
     },
     {
@@ -3687,8 +3687,8 @@
       "workload": "input",
       "runtime": "bun",
       "bytes": 59.0703125,
-      "encodeNs": 1216.75,
-      "decodeNs": 1047,
+      "encodeNs": 1004.01171875,
+      "decodeNs": 902.7421875,
       "sink": true
     }
   ]
