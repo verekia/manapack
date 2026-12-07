@@ -1,6 +1,6 @@
 {
   "name": "manapack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A schema-driven binary codec for real-time game messages: no field names or type tags on the wire, compiled encoders and decoders, per-socket string interning and deltas.",
   "keywords": [
     "binary",
