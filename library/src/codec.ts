@@ -134,9 +134,13 @@ const sizeOfUint = (v: number) => (v < 128 ? 1 : v < 16384 ? 2 : v < 2097152 ? 3
 
 const wInt = (v: number, u8: Uint8Array, o: number) => wUint(v < 0 ? -2 * v - 1 : 2 * v, u8, o)
 
+// Whether it is negative is the low bit of its first byte. A remainder says so too, but once it has been asked of
+// one number past 32 bits (a time in milliseconds) it is a call for every number after it. Past 2^53, which no
+// writer sends, the low bit is lost and the number is read as even, as it was.
 const rInt = (u8: Uint8Array, o: number): number => {
+  const odd = u8[o]! & 1
   const u = rUint(u8, o)
-  return u % 2 === 0 ? u / 2 : -(u + 1) / 2
+  return odd !== 0 && u < 0x20000000000000 ? -(u + 1) / 2 : u / 2
 }
 
 // Three bytes are always stored and `o` moves by the ones the number takes: no branch on its size to mispredict

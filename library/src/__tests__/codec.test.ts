@@ -409,6 +409,30 @@ test('a delta is the step from the socket last value, and the value itself with 
   expect(over(delta(0), t)).toBe(t)
 })
 
+test('a whole number of either sign comes back whatever its size, a small one after a large one too', () => {
+  const sizes = [0, 1, 2, 63, 64, 127, 128, 8191, 8192, 2 ** 20, 2 ** 28 - 1, 2 ** 28, 2 ** 31 - 1, 2 ** 31, 2 ** 32]
+  const large = [2 ** 32 + 1, 2 ** 40 + 3, Date.UTC(2026, 0, 1), 2 ** 52 - 2]
+  // -0 is written as 0
+  const values = [...sizes, ...large].flatMap(n => [n, n + 1, -n - 1, n === 0 ? 0 : -n])
+  // with no state a delta is its value, and a fixed of one step is a whole number
+  for (const codec of [delta(0), fixed(1)])
+    for (const v of values) {
+      expect(over(codec, v)).toBe(v)
+      expect(over(codec, 5)).toBe(5)
+      expect(over(codec, -6)).toBe(-6)
+    }
+  expect(over(delta(0), -(2 ** 52))).toBe(-(2 ** 52))
+  // and with a state, steps of either sign after a first value that is large
+  const wire = lone(delta(0))
+  const writer = createWireState()
+  const reader = createWireState()
+  let t = Date.UTC(2026, 0, 1)
+  for (const step of [0, 1, -1, 50, -51, 63, 64, -64, -65, 2 ** 33, -(2 ** 33) - 1, 7, -8]) {
+    t += step
+    expect(wire.decode(wire.encode({ type: 'm', payload: t }, writer), reader).payload).toBe(t)
+  }
+})
+
 describe('structs', () => {
   type Update = { alias: number; x?: number; y?: number; name?: string; flag?: boolean; target?: string | null }
   const update = struct<Update>({
