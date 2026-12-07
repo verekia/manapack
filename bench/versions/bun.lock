@@ -1,0 +1,23 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "manapack-bench-versions",
+      "dependencies": {
+        "manapack-0.1.0": "npm:manapack@0.1.0",
+        "manapack-0.2.0": "npm:manapack@0.2.0",
+      },
+      "devDependencies": {
+        "playwright-core": "1.58.2",
+      },
+    },
+  },
+  "packages": {
+    "manapack-0.1.0": ["manapack@0.1.0", "", {}, "sha512-UPqUN0su2h4NWbThNNFYIA8artfscg0UTMW1jeSJ2D/Fy+YBdLLKGjWZhG4FKaAz7pqJ011B8licMPb8ThHxEg=="],
+
+    "manapack-0.2.0": ["manapack@0.2.0", "", {}, "sha512-hn9LEcTpTeAnhv3CdogNYgFYsc1i7M+cuCCEPON+oTv9krjKkCbdUiLXol9HU0A6TlxgnEZiul+YQpnPvHL7BQ=="],
+
+    "playwright-core": ["playwright-core@1.58.2", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg=="],
+  }
+}

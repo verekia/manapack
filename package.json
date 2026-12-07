@@ -18,6 +18,7 @@
     "format:check": "bun fmt --check",
     "test": "bun test",
     "bench": "bun run build && bun install --cwd bench && node bench/run.mjs && bun fmt",
+    "bench:versions": "bun install --cwd bench/versions && node bench/versions/run.mjs && bun fmt",
     "warden": "warden",
     "all": "bun run format:check && bun run lint && bun run typecheck && bun run warden && bun run test",
     "prepare": "husky",
