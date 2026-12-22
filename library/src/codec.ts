@@ -715,6 +715,11 @@ const rAny = (u8: Uint8Array, o: number): unknown => {
 let buf = new Uint8Array(64 * 1024)
 const out = { view: new DataView(buf.buffer) }
 
+// A record's entry, stored out of line: in the compiled loop itself the same store costs Bun twice the read of a number
+const setEntry = (values: Record<string, unknown>, key: string, value: unknown) => {
+  values[key] = value
+}
+
 // What the compiled code calls by name
 const HELPERS = {
   cursor,
@@ -738,6 +743,7 @@ const HELPERS = {
   rDelta,
   wMask,
   rMask,
+  setEntry,
 }
 const HELPER_NAMES = Object.keys(HELPERS)
 
@@ -1047,7 +1053,7 @@ export const record = <K extends string, T>(codec: Codec<T>): Codec<Record<K, T>
     const [a, n, i, k, x] = [`a${id}`, `n${id}`, `i${id}`, `k${id}_`, `x${id}`]
     return (
       `{let ${n};${grUint(g, n)}if(!(${n}<=cursor.end-o))throw new Error('list past the end');` +
-      `const ${a}={};for(let ${i}=0;${i}<${n};${i}++){const ${k}=rSym(u8,o);o=cursor.o;let ${x};${grOf(codec, g, x)}${a}[${k}]=${x}}${target}=${a}}`
+      `const ${a}={};for(let ${i}=0;${i}<${n};${i}++){const ${k}=rSym(u8,o);o=cursor.o;let ${x};${grOf(codec, g, x)}setEntry(${a},${k},${x})}${target}=${a}}`
     )
   },
 })
