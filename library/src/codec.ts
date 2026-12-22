@@ -71,6 +71,8 @@ export const setWireCompiled = (on: boolean) => {
   compiled = on
 }
 
+const bun = 'Bun' in globalThis
+
 // What the write under way changed of its socket's state, to take back if it fails. The length of an array costs
 // more to set than a short message to write: `evictions` is emptied only after a write that named a string, and
 // the deltas kept are counted apart.
@@ -260,7 +262,8 @@ const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 // theirs do.
 type Slice = (this: Uint8Array, start: number, end: number) => string
 type Write = (this: Uint8Array, text: string, offset: number) => number
-const own = (globalThis as { Buffer?: { prototype?: { utf8Slice?: Slice; utf8Write?: Write } } }).Buffer?.prototype
+const own = (globalThis as { Buffer?: { prototype?: { utf8Slice?: Slice; latin1Slice?: Slice; utf8Write?: Write } } })
+  .Buffer?.prototype
 const proven = <F>(candidate: F | undefined, works: (candidate: F) => boolean): F | undefined => {
   try {
     return typeof candidate === 'function' && works(candidate) ? candidate : undefined
@@ -273,6 +276,10 @@ const utf8Slice = proven(own?.utf8Slice, slice => {
   const bytes = new Uint8Array([0x21, 0xef, 0xbb, 0xbf, 0xe2, 0x82, 0x68, 0xc3, 0xa9, 0xc3])
   return slice.call(bytes, 1, 9) === decoder.decode(bytes.subarray(1, 9))
 })
+// ASCII read as latin1 costs Bun two thirds of the same bytes read as UTF-8. It costs Node more.
+const latin1Slice = bun
+  ? proven(own?.latin1Slice, slice => slice.call(new Uint8Array([0x21, 0, 0x68, 0x7f, 0x21]), 1, 4) === '\0h\x7f')
+  : undefined
 const utf8Write = proven(own?.utf8Write, write => {
   // a character of two bytes, one of four and a surrogate with no pair, after a byte that is to stay
   const sample = String.fromCharCode(0x68, 0xe9, 0xd83d, 0xdde1, 0xd800)
@@ -281,8 +288,6 @@ const utf8Write = proven(own?.utf8Write, write => {
   const { written } = encoder.encodeInto(sample, expected.subarray(1))
   return write.call(bytes, sample, 1) === written && bytes.join() === expected.join()
 })
-const bun = 'Bun' in globalThis
-
 // Under this length a string of ASCII is written four characters at a time. From it the runtime's own call costs
 // less, where there is one: sooner on Node than on Bun, whose loop is twice as fast.
 const ASCII_UP_TO = utf8Write ? (bun ? 32 : 16) : 128
@@ -340,9 +345,17 @@ const SHORT_STRING = utf8Slice && bun ? 8 : 16
 const SPREAD_UP_TO = 40
 const spreads: number[][] = []
 
+// Up to this one the bytes are looked through for one that is not ASCII, which costs less than it saves
+const LATIN1_UP_TO = 24
+
 const longText = (u8: Uint8Array, o: number, end: number): string => {
-  if (utf8Slice) return utf8Slice.call(u8, o, end)
   const n = end - o
+  if (latin1Slice && n <= LATIN1_UP_TO) {
+    let all = 0
+    for (let i = o; i < end; i++) all |= u8[i]!
+    if (all < 128) return latin1Slice.call(u8, o, end)
+  }
+  if (utf8Slice) return utf8Slice.call(u8, o, end)
   if (n <= SPREAD_UP_TO) {
     const codes = (spreads[n] ??= Array.from({ length: n }, () => 0))
     let all = 0
