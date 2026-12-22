@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
+import { setWireV8 } from '../codec'
 import {
   any,
   bool,
@@ -26,7 +27,10 @@ import {
 
 import type { Codec } from '../index'
 
-afterEach(() => setWireStrict(false))
+afterEach(() => {
+  setWireStrict(false)
+  setWireV8(false)
+})
 
 // mulberry32
 const createRandom = (seed: number) => {
@@ -830,20 +834,22 @@ describe('the compiled form and the interpreter', () => {
   }
   type Diff = { t: number; seq?: number; updates: Update[]; sparse?: Update[]; exact?: Update[]; me?: Update }
   type Message = { type: 'diff'; payload: Diff } | { type: 'beat'; payload?: undefined }
-  const wire = channel<Message>([
-    [
-      'diff',
-      struct<Diff>({
-        t: delta(0),
-        updates: list(struct<Update>(fields)),
-        seq: optional(delta(1)),
-        sparse: optional(list(struct<Update>(fields, { sparse: true }))),
-        exact: optional(list(struct<Update>(fields, { exact: true, sparse: true }))),
-        me: optional(struct<Update>(fields)),
-      }),
-    ],
-    ['beat'],
-  ])
+  const makeWire = () =>
+    channel<Message>([
+      [
+        'diff',
+        struct<Diff>({
+          t: delta(0),
+          updates: list(struct<Update>(fields)),
+          seq: optional(delta(1)),
+          sparse: optional(list(struct<Update>(fields, { sparse: true }))),
+          exact: optional(list(struct<Update>(fields, { exact: true, sparse: true }))),
+          me: optional(struct<Update>(fields)),
+        }),
+      ],
+      ['beat'],
+    ])
+  const wire = makeWire()
 
   const random = createRandom(42)
   const pick = <T>(items: readonly T[]) => items[Math.floor(random() * items.length)]!
@@ -925,8 +931,16 @@ describe('the compiled form and the interpreter', () => {
     return [fast, slow]
   }
 
-  for (const stateful of [true, false]) {
-    test(`write the same bytes and read the same objects, ${stateful ? 'with' : 'without'} state`, () => {
+  for (const [stateful, asV8] of [
+    [true, false],
+    [false, false],
+    [true, true],
+    [false, true],
+  ]) {
+    const how = `${stateful ? 'with' : 'without'} state${asV8 ? ', read as on V8' : ''}`
+    test(`write the same bytes and read the same objects, ${how}`, () => {
+      setWireV8(asV8!)
+      const wire = makeWire()
       const states = () => (stateful ? createWireState() : null)
       const [fastWriter, slowWriter, fastReader, slowReader] = [states(), states(), states(), states()]
       let bytes = 0
@@ -1114,6 +1128,83 @@ describe('the compiled form and the interpreter', () => {
     expect(packed.length).toBeGreaterThan(64 * 1024)
     expect(wire.decode(packed, reader)).toEqual(big)
     expect(wire.decode(wire.encode(small, writer), reader)).toEqual(small)
+  })
+})
+
+describe('the path of V8, which reads a message from a copy it keeps', () => {
+  type Loose = { type: 'm'; payload: { n: number[]; f: number[]; free: string[]; named: string[]; any: object } }
+  const make = () =>
+    channel<Loose>([['m', struct({ n: list(num), f: list(float), free: list(str()), named: list(sym()), any: any() })]])
+  const messageOf = (n: number): Loose => ({
+    type: 'm',
+    payload: {
+      n: Array.from({ length: n }, (_, i) => Math.fround(i * 1.37 - 5)),
+      f: Array.from({ length: n }, (_, i) => Math.fround(i / 7)),
+      free: ['', 'gg', 'héllo', 'x'.repeat(n)],
+      named: ['zone-1', 'a-rather-long-name-of-a-zone', 'zone-1'],
+      any: { a: [1, 0.1, 'text'] },
+    },
+  })
+
+  test('reads what the other path reads, on either side of the length it keeps', () => {
+    const here = make()
+    const packed = [1, 200, 400, 500, 3000, 2, 460].map(n => here.encode(messageOf(n)))
+    expect(packed.some(data => data.length > 4096) && packed.some(data => data.length < 4096)).toBe(true)
+    const expected = packed.map(data => here.decode(data))
+    setWireV8(true)
+    const there = make()
+    for (const compiled of [true, false]) {
+      setWireCompiled(compiled)
+      for (const [i, data] of packed.entries()) {
+        expect(there.decode(data)).toStrictEqual(expected[i]!)
+        // in the middle of a longer buffer, as a socket of Node gives it
+        const chunk = Buffer.alloc(data.length + 20, 255)
+        chunk.set(data, 13)
+        expect(there.decode(chunk.subarray(13, 13 + data.length))).toStrictEqual(expected[i]!)
+      }
+    }
+    setWireCompiled(true)
+  })
+
+  test('an object read keeps nothing of the copy, which the next message is written over', () => {
+    setWireV8(true)
+    const wire = make()
+    const first = wire.decode(wire.encode(messageOf(20)))
+    const kept = structuredClone(first)
+    wire.decode(wire.encode(messageOf(35)))
+    expect(first).toStrictEqual(kept)
+  })
+
+  test('refuses a message cut short, whose missing bytes are still there from the one before', () => {
+    setWireV8(true)
+    for (const compiled of [true, false]) {
+      setWireCompiled(compiled)
+      const wire = make()
+      for (const n of [3, 480]) {
+        const packed = wire.encode(messageOf(n))
+        const step = Math.ceil(packed.length / 200)
+        for (let length = 0; length < packed.length; length += step) {
+          wire.decode(packed)
+          expect(() => wire.decode(packed.subarray(0, length))).toThrow()
+        }
+        wire.decode(packed)
+        expect(() => wire.decode(packed.subarray(0, packed.length - 1))).toThrow()
+      }
+    }
+    setWireCompiled(true)
+  })
+
+  test('a string cut short gives a socket no byte of the message before', () => {
+    setWireV8(true)
+    const names = lone(list(sym()))
+    names.decode(
+      names.encode({ type: 'm', payload: ['a-secret-of-another-socket'] }, createWireState()),
+      createWireState(),
+    )
+    const reader = createWireState()
+    // one name, new, of 26 characters, of which one is there
+    expect(() => names.decode(Uint8Array.from([0, 1, 0, 26, 97]), reader)).toThrow('string past the end')
+    expect(reader.ring).toEqual([])
   })
 })
 
