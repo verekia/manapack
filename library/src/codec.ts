@@ -1033,8 +1033,9 @@ type Layout = {
   // reads the fields into `out`, which may hold a union's tag already
   into: (out: Record<string, unknown>, u8: Uint8Array, o: number) => void
   check: (value: object) => void
-  // Small enough for its compiled code to sit in the function that uses it
-  small: boolean
+  // Small enough for its compiled write, and its compiled read, to sit in the function that uses it
+  smallWrite: boolean
+  smallRead: boolean
   // The compiled write of the object named `v`, and the compiled read, which leaves the object in the constant it
   // names: `first` is a union's tag. Their locals carry a number of their own, so one can sit inside another.
   gw: (g: Gen, v: string) => string
@@ -1156,7 +1157,9 @@ const layoutOf = (
     }
   }
 
-  const small = required + optionals <= INLINE_UP_TO && !sparse
+  // `sparse` changes how an object is written, not how it is read
+  const smallRead = required + optionals <= INLINE_UP_TO
+  const smallWrite = smallRead && !sparse
 
   const gw = (g: Gen, v: string) => {
     const n = g.id()
@@ -1224,7 +1227,7 @@ const layoutOf = (
     return { body, object: v }
   }
 
-  return { sig: `{${sigs.join(',')}}`, w, into, check, small, gw, gr }
+  return { sig: `{${sigs.join(',')}}`, w, into, check, smallWrite, smallRead, gw, gr }
 }
 
 // Required fields in the order given, a bit per optional field, then the optional fields that are there. A field
@@ -1243,7 +1246,7 @@ export const struct = <T extends object>(fields: NoInfer<Fields<T>>, options?: S
     check: layout.check,
     sig: layout.sig,
     gw: (g, value) => {
-      if (layout.small && g.nest) {
+      if (layout.smallWrite && g.nest) {
         const v = `v${g.id()}`
         g.nest = false
         const body = layout.gw(g, v)
@@ -1251,20 +1254,20 @@ export const struct = <T extends object>(fields: NoInfer<Fields<T>>, options?: S
         return `{const ${v}=${value};${body}}`
       }
       const make = (name: string) => {
-        g.inline = g.nest = layout.small
+        g.inline = g.nest = layout.smallWrite
         return `function ${name}(v,u8,o){const dv=out.view;${layout.gw(g, 'v')}return o}`
       }
       return `o=${g.fn(codec, 'w', make)}(${value},u8,o);`
     },
     gr: (g, target) => {
-      if (layout.small && g.nest) {
+      if (layout.smallRead && g.nest) {
         g.nest = false
         const { body, object } = layout.gr(g)
         g.nest = true
         return `{${body}${target}=${object}}`
       }
       const make = (name: string) => {
-        g.inline = g.nest = layout.small
+        g.inline = g.nest = layout.smallRead
         const { body, object } = layout.gr(g)
         return `function ${name}(u8,o){${body}cursor.o=o;return ${object}}`
       }

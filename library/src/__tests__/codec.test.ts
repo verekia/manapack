@@ -679,6 +679,24 @@ describe('a channel', () => {
     }
   })
 
+  test('a small sparse struct is read as the same one that is not', () => {
+    type Move = { id: string; x?: number; y?: number; health?: number; stance?: 'idle' | 'run' }
+    const fields = {
+      id: sym(),
+      x: optional(float),
+      y: optional(float),
+      health: optional(uint),
+      stance: optional(oneOf(['idle', 'run'])),
+    }
+    const dense = lone(list(struct<Move>(fields)))
+    const sparse = lone(list(struct<Move>(fields, { sparse: true })))
+    const payload: Move[] = [{ id: 'a' }, { id: 'b', health: 300, x: 1.5 }, { stance: 'run', y: -2, id: 'a' }]
+    const packed = sparse.encode({ type: 'm', payload })
+    expect(packed.toHex()).toBe(dense.encode({ type: 'm', payload }).toHex())
+    expect(sparse.decode(packed)).toStrictEqual(dense.decode(packed))
+    expect(sparse.decode(packed).payload).toEqual(payload)
+  })
+
   test('two schemas have two fingerprints', () => {
     const other = channel<Message>([['a', struct<{ n: number; tags: string[] }>({ tags: list(sym()), n: num })], ['b']])
     expect(other.fingerprint).not.toBe(wire.fingerprint)
