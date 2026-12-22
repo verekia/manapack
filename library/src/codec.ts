@@ -45,8 +45,8 @@ export const createWireState = (): WireState => ({ ring: [], slots: null, next: 
 const SYM_SLOTS = 256
 const MAX_DEPTH = 32
 
-// Where a read ended, and the two halves of a struct's mask
-const cursor = { o: 0, low: 0, high: 0 }
+// Where a read ended, where its message ends, and the two halves of a struct's mask
+const cursor = { o: 0, end: 0, low: 0, high: 0 }
 let state: WireState | null = null
 // The field the interpreter is writing, for the error of a value the schema does not take
 let at = ''
@@ -70,6 +70,25 @@ export const setWireStrict = (on: boolean) => {
 export const setWireCompiled = (on: boolean) => {
   compiled = on
 }
+
+// Bun is told by name, V8 by how it spells a stack: Bun spells its own alike, Safari and Firefox do not
+const bun = 'Bun' in globalThis
+let v8 = !bun && String(new Error('').stack).startsWith('Error')
+
+// Tests: take the path V8 is given on an engine that is not V8. The channels made before it are not to be used after.
+export const setWireV8 = (on: boolean) => {
+  v8 = on
+}
+
+// On V8 a message is copied here to be read, and its floats and words are read through one view kept for them: a
+// view of each message would cost more than the copy, up to about this length. A longer message has its own. On Bun
+// the copy costs more than the view gives back.
+const KEPT = 4096
+const kept = new Uint8Array(KEPT)
+const keptView = new DataView(kept.buffer)
+// The view of the message under way, on V8 alone. V8 takes a field nobody has set again for a constant, and forgets it
+// for every object of the same shape: the field has not the name of the one in `out`, and is set only to change it.
+const into = { message: keptView }
 
 // What the write under way changed of its socket's state, to take back if it fails. The length of an array costs
 // more to set than a short message to write: `evictions` is emptied only after a write that named a string, and
@@ -246,6 +265,10 @@ const wFloat = (v: number, u8: Uint8Array, o: number): number => {
 }
 
 const rFloat = (u8: Uint8Array, o: number): number => {
+  if (v8) {
+    cursor.o = o + 4
+    return into.message.getFloat32(o)
+  }
   u32[0] = (u8[o]! << 24) | (u8[o + 1]! << 16) | (u8[o + 2]! << 8) | u8[o + 3]!
   cursor.o = o + 4
   return f32[0]!
@@ -260,7 +283,8 @@ const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 // theirs do.
 type Slice = (this: Uint8Array, start: number, end: number) => string
 type Write = (this: Uint8Array, text: string, offset: number) => number
-const own = (globalThis as { Buffer?: { prototype?: { utf8Slice?: Slice; utf8Write?: Write } } }).Buffer?.prototype
+const own = (globalThis as { Buffer?: { prototype?: { utf8Slice?: Slice; latin1Slice?: Slice; utf8Write?: Write } } })
+  .Buffer?.prototype
 const proven = <F>(candidate: F | undefined, works: (candidate: F) => boolean): F | undefined => {
   try {
     return typeof candidate === 'function' && works(candidate) ? candidate : undefined
@@ -273,6 +297,10 @@ const utf8Slice = proven(own?.utf8Slice, slice => {
   const bytes = new Uint8Array([0x21, 0xef, 0xbb, 0xbf, 0xe2, 0x82, 0x68, 0xc3, 0xa9, 0xc3])
   return slice.call(bytes, 1, 9) === decoder.decode(bytes.subarray(1, 9))
 })
+// ASCII read as latin1 costs Bun two thirds of the same bytes read as UTF-8. It costs Node more.
+const latin1Slice = bun
+  ? proven(own?.latin1Slice, slice => slice.call(new Uint8Array([0x21, 0, 0x68, 0x7f, 0x21]), 1, 4) === '\0h\x7f')
+  : undefined
 const utf8Write = proven(own?.utf8Write, write => {
   // a character of two bytes, one of four and a surrogate with no pair, after a byte that is to stay
   const sample = String.fromCharCode(0x68, 0xe9, 0xd83d, 0xdde1, 0xd800)
@@ -281,7 +309,6 @@ const utf8Write = proven(own?.utf8Write, write => {
   const { written } = encoder.encodeInto(sample, expected.subarray(1))
   return write.call(bytes, sample, 1) === written && bytes.join() === expected.join()
 })
-const bun = 'Bun' in globalThis
 
 // Under this length a string of ASCII is written four characters at a time. From it the runtime's own call costs
 // less, where there is one: sooner on Node than on Bun, whose loop is twice as fast.
@@ -340,9 +367,17 @@ const SHORT_STRING = utf8Slice && bun ? 8 : 16
 const SPREAD_UP_TO = 40
 const spreads: number[][] = []
 
+// Up to this one the bytes are looked through for one that is not ASCII, which costs less than it saves
+const LATIN1_UP_TO = 24
+
 const longText = (u8: Uint8Array, o: number, end: number): string => {
-  if (utf8Slice) return utf8Slice.call(u8, o, end)
   const n = end - o
+  if (latin1Slice && n <= LATIN1_UP_TO) {
+    let all = 0
+    for (let i = o; i < end; i++) all |= u8[i]!
+    if (all < 128) return latin1Slice.call(u8, o, end)
+  }
+  if (utf8Slice) return utf8Slice.call(u8, o, end)
   if (n <= SPREAD_UP_TO) {
     const codes = (spreads[n] ??= Array.from({ length: n }, () => 0))
     let all = 0
@@ -415,7 +450,7 @@ const rStr = (u8: Uint8Array, o: number): string => {
     o = cursor.o
   }
   const end = o + length
-  if (!(end <= u8.length)) throw new Error('string past the end')
+  if (!(end <= cursor.end)) throw new Error('string past the end')
   cursor.o = end
   return text(u8, o, end)
 }
@@ -432,12 +467,15 @@ const recent: string[] = Array.from({ length: RECENT }, () => '')
 const recentLength = new Uint8Array(RECENT)
 const recentWords = new Int32Array(RECENT * RECENT_WORDS)
 
+const rWord = (u8: Uint8Array, o: number): number =>
+  v8 ? into.message.getInt32(o) : (u8[o]! << 24) | (u8[o + 1]! << 16) | (u8[o + 2]! << 8) | u8[o + 3]!
+
 const rSpelled = (u8: Uint8Array, o: number): string => {
   const length = u8[o]!
   if (length === 0 || length > RECENT_UP_TO) return rStr(u8, o)
   const from = o + 1
   const end = from + length
-  if (!(end <= u8.length)) throw new Error('string past the end')
+  if (!(end <= cursor.end)) throw new Error('string past the end')
   let first: number
   let last: number
   let middle = 0
@@ -445,11 +483,10 @@ const rSpelled = (u8: Uint8Array, o: number): string => {
     first = last = (u8[from]! << 16) | (length > 1 ? u8[from + 1]! << 8 : 0) | (length > 2 ? u8[from + 2]! : 0)
   } else {
     // between them the first word and the last are every byte of a string of up to 8
-    first = (u8[from]! << 24) | (u8[from + 1]! << 16) | (u8[from + 2]! << 8) | u8[from + 3]!
-    last = (u8[end - 4]! << 24) | (u8[end - 3]! << 16) | (u8[end - 2]! << 8) | u8[end - 1]!
+    first = rWord(u8, from)
+    last = rWord(u8, end - 4)
     if (length > 8) {
-      const half = from + (length >> 1) - 2
-      middle = (u8[half]! << 24) | (u8[half + 1]! << 16) | (u8[half + 2]! << 8) | u8[half + 3]!
+      middle = rWord(u8, from + (length >> 1) - 2)
     }
   }
   const slot =
@@ -462,7 +499,7 @@ const rSpelled = (u8: Uint8Array, o: number): string => {
   if (recentLength[slot] === length && recentWords[base] === first && recentWords[base + 1] === last) {
     let i = from + 4
     for (let word = base + 2; i < stop; i += 4, word++) {
-      if (recentWords[word] !== ((u8[i]! << 24) | (u8[i + 1]! << 16) | (u8[i + 2]! << 8) | u8[i + 3]!)) break
+      if (recentWords[word] !== rWord(u8, i)) break
     }
     if (i >= stop) {
       cursor.o = end
@@ -474,8 +511,7 @@ const rSpelled = (u8: Uint8Array, o: number): string => {
   recentLength[slot] = length
   recentWords[base] = first
   recentWords[base + 1] = last
-  for (let i = from + 4, word = base + 2; i < stop; i += 4, word++)
-    recentWords[word] = (u8[i]! << 24) | (u8[i + 1]! << 16) | (u8[i + 2]! << 8) | u8[i + 3]!
+  for (let i = from + 4, word = base + 2; i < stop; i += 4, word++) recentWords[word] = rWord(u8, i)
   cursor.o = end
   return s
 }
@@ -552,7 +588,7 @@ const rDelta = (slot: number, u8: Uint8Array, o: number): number => {
 const rCount = (u8: Uint8Array, o: number): number => {
   const n = rUint(u8, o)
   // every value is at least a byte
-  if (!(n <= u8.length - cursor.o)) throw new Error('list past the end')
+  if (!(n <= cursor.end - cursor.o)) throw new Error('list past the end')
   return n
 }
 
@@ -683,6 +719,7 @@ const out = { view: new DataView(buf.buffer) }
 const HELPERS = {
   cursor,
   out,
+  into,
   f32,
   u32,
   wUint,
@@ -705,6 +742,13 @@ const HELPERS = {
 const HELPER_NAMES = Object.keys(HELPERS)
 
 const property = (object: string, key: string) => `${object}[${JSON.stringify(key)}]`
+
+// four bytes in place, as a float32: `iv` is the view of the message, which V8 alone is given
+const grFloat = (target: string) =>
+  v8
+    ? `${target}=iv.getFloat32(o);o+=4;`
+    : `u32[0]=(u8[o]<<24)|(u8[o+1]<<16)|(u8[o+2]<<8)|u8[o+3];o+=4;${target}=f32[0];`
+const grView = () => (v8 ? 'const iv=into.message;' : '')
 
 // one and two bytes in place, the longer ones out of line
 const gwUint = (g: Gen, value: string) => {
@@ -743,7 +787,7 @@ export const num: Codec<number> = {
     const b = `b${g.id()}`
     return (
       `{const ${b}=u8[o],e=${b}&127;` +
-      `if(e>=32&&e<96){u32[0]=(${b}<<24)|(u8[o+1]<<16)|(u8[o+2]<<8)|u8[o+3];o+=4;${target}=f32[0]}` +
+      `if(e>=32&&e<96){${grFloat(target)}}` +
       `else if(${b}>=96&&${b}<124){o++;${target}=${b}-96}` +
       `else{${target}=rNum(u8,o);o=cursor.o}}`
     )
@@ -761,7 +805,7 @@ export const float: Codec<number> = {
     const x = `x${g.id()}`
     return `{const ${x}=${value};if(typeof ${x}!=='number')o=wFloat(${x},u8,o);else{dv.setFloat32(o,${x});o+=4}}`
   },
-  gr: (_g, target) => `u32[0]=(u8[o]<<24)|(u8[o+1]<<16)|(u8[o+2]<<8)|u8[o+3];o+=4;${target}=f32[0];`,
+  gr: (_g, target) => grFloat(target),
 }
 
 const wByte = (v: number, u8: Uint8Array, o: number): number => {
@@ -955,7 +999,7 @@ export const list = <T>(codec: Codec<T>): Codec<T[]> => ({
     const id = g.id()
     const [a, n, i] = [`a${id}`, `n${id}`, `i${id}`]
     return (
-      `{let ${n};${grUint(g, n)}if(!(${n}<=u8.length-o))throw new Error('list past the end');` +
+      `{let ${n};${grUint(g, n)}if(!(${n}<=cursor.end-o))throw new Error('list past the end');` +
       `const ${a}=new Array(${n});for(let ${i}=0;${i}<${n};${i}++){${grOf(codec, g, `${a}[${i}]`)}}${target}=${a}}`
     )
   },
@@ -990,6 +1034,22 @@ export const record = <K extends string, T>(codec: Codec<T>): Codec<Record<K, T>
       for (const key in values) if (values[key] !== undefined) codec.check!(values[key])
     }),
   sig: `(${codec.sig})`,
+  gw: (g, value) => {
+    const id = g.id()
+    const [a, n, k, x] = [`a${id}`, `n${id}`, `k${id}_`, `x${id}`]
+    return (
+      `{const ${a}=${value};let ${n}=0;for(const ${k} in ${a})if(${a}[${k}]!==undefined)${n}++;${gwUint(g, n)}` +
+      `for(const ${k} in ${a}){const ${x}=${a}[${k}];if(${x}!==undefined){o=wSym(${k},u8,o);${gwOf(codec, g, x)}}}}`
+    )
+  },
+  gr: (g, target) => {
+    const id = g.id()
+    const [a, n, i, k, x] = [`a${id}`, `n${id}`, `i${id}`, `k${id}_`, `x${id}`]
+    return (
+      `{let ${n};${grUint(g, n)}if(!(${n}<=cursor.end-o))throw new Error('list past the end');` +
+      `const ${a}={};for(let ${i}=0;${i}<${n};${i}++){const ${k}=rSym(u8,o);o=cursor.o;let ${x};${grOf(codec, g, x)}${a}[${k}]=${x}}${target}=${a}}`
+    )
+  },
 })
 
 export const optional = <T>(codec: Codec<T>): OptionalCodec<T> => ({ optional: codec })
@@ -1017,8 +1077,9 @@ type Layout = {
   // reads the fields into `out`, which may hold a union's tag already
   into: (out: Record<string, unknown>, u8: Uint8Array, o: number) => void
   check: (value: object) => void
-  // Small enough for its compiled code to sit in the function that uses it
-  small: boolean
+  // Small enough for its compiled write, and its compiled read, to sit in the function that uses it
+  smallWrite: boolean
+  smallRead: boolean
   // The compiled write of the object named `v`, and the compiled read, which leaves the object in the constant it
   // names: `first` is a union's tag. Their locals carry a number of their own, so one can sit inside another.
   gw: (g: Gen, v: string) => string
@@ -1140,7 +1201,9 @@ const layoutOf = (
     }
   }
 
-  const small = required + optionals <= INLINE_UP_TO && !sparse
+  // `sparse` changes how an object is written, not how it is read
+  const smallRead = required + optionals <= INLINE_UP_TO
+  const smallWrite = smallRead && !sparse
 
   const gw = (g: Gen, v: string) => {
     const n = g.id()
@@ -1208,7 +1271,7 @@ const layoutOf = (
     return { body, object: v }
   }
 
-  return { sig: `{${sigs.join(',')}}`, w, into, check, small, gw, gr }
+  return { sig: `{${sigs.join(',')}}`, w, into, check, smallWrite, smallRead, gw, gr }
 }
 
 // Required fields in the order given, a bit per optional field, then the optional fields that are there. A field
@@ -1227,7 +1290,7 @@ export const struct = <T extends object>(fields: NoInfer<Fields<T>>, options?: S
     check: layout.check,
     sig: layout.sig,
     gw: (g, value) => {
-      if (layout.small && g.nest) {
+      if (layout.smallWrite && g.nest) {
         const v = `v${g.id()}`
         g.nest = false
         const body = layout.gw(g, v)
@@ -1235,22 +1298,22 @@ export const struct = <T extends object>(fields: NoInfer<Fields<T>>, options?: S
         return `{const ${v}=${value};${body}}`
       }
       const make = (name: string) => {
-        g.inline = g.nest = layout.small
+        g.inline = g.nest = layout.smallWrite
         return `function ${name}(v,u8,o){const dv=out.view;${layout.gw(g, 'v')}return o}`
       }
       return `o=${g.fn(codec, 'w', make)}(${value},u8,o);`
     },
     gr: (g, target) => {
-      if (layout.small && g.nest) {
+      if (layout.smallRead && g.nest) {
         g.nest = false
         const { body, object } = layout.gr(g)
         g.nest = true
         return `{${body}${target}=${object}}`
       }
       const make = (name: string) => {
-        g.inline = g.nest = layout.small
+        g.inline = g.nest = layout.smallRead
         const { body, object } = layout.gr(g)
-        return `function ${name}(u8,o){${body}cursor.o=o;return ${object}}`
+        return `function ${name}(u8,o){${grView()}${body}cursor.o=o;return ${object}}`
       }
       return `${target}=${g.fn(codec, 'r', make)}(u8,o);o=cursor.o;`
     },
@@ -1317,7 +1380,7 @@ export const union = <T extends object, Tag extends keyof T & string>(
           const { body, object } = layouts[i]!.gr(g, `${JSON.stringify(tag)}:${JSON.stringify(variant)}`)
           return `case ${i}:{${body}cursor.o=o;return ${object}}`
         })
-        return `function ${name}(u8,o){switch(u8[o++]){${cases.join('')}default:return ${g.ref(codec)}.r(u8,o-1)}}`
+        return `function ${name}(u8,o){${grView()}switch(u8[o++]){${cases.join('')}default:return ${g.ref(codec)}.r(u8,o-1)}}`
       }
       return `${target}=${g.fn(codec, 'r', make)}(u8,o);o=cursor.o;`
     },
@@ -1364,7 +1427,7 @@ const compile = (codecs: (Codec<unknown> | undefined)[]): Compiled => {
     codec ? `function(v,u8,o){const dv=out.view;${gwOf(codec, g, 'v')}return o}` : 'undefined',
   )
   const readers = codecs.map(codec =>
-    codec ? `function(u8,o){let t;${grOf(codec, g, 't')}cursor.o=o;return t}` : 'undefined',
+    codec ? `function(u8,o){${grView()}let t;${grOf(codec, g, 't')}cursor.o=o;return t}` : 'undefined',
   )
   const source =
     `'use strict';const {${HELPER_NAMES.join(',')}}=H;${refs.map((_, i) => `const k${i}=K[${i}];`).join('')}` +
@@ -1509,9 +1572,19 @@ export const channel = <M extends Message>(entries: readonly Entry<M>[]) => {
       const i = byte & ~UNTYPED
       if (!(i < types.length)) throw new Error(`manapack: no message type ${byte}`)
       const read = byte >= UNTYPED ? rAny : (compiled && fastOf()?.r[i]) || codecs[i]?.r
+      const { length } = data
       cursor.o = 1
-      const message = (read ? { type: types[i], payload: read(data, 1) } : { type: types[i] }) as M
-      if (cursor.o !== data.length) throw new Error(`manapack: ${types[i]} ends at ${cursor.o} of ${data.length}`)
+      cursor.end = length
+      let u8 = data
+      if (v8 && read) {
+        if (length <= KEPT) {
+          kept.set(data)
+          u8 = kept
+          if (into.message !== keptView) into.message = keptView
+        } else into.message = new DataView(data.buffer as ArrayBuffer, data.byteOffset, length)
+      }
+      const message = (read ? { type: types[i], payload: read(u8, 1) } : { type: types[i] }) as M
+      if (cursor.o !== length) throw new Error(`manapack: ${types[i]} ends at ${cursor.o} of ${length}`)
       return message
     },
     fingerprint: fingerprintOf(
