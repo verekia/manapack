@@ -990,6 +990,22 @@ export const record = <K extends string, T>(codec: Codec<T>): Codec<Record<K, T>
       for (const key in values) if (values[key] !== undefined) codec.check!(values[key])
     }),
   sig: `(${codec.sig})`,
+  gw: (g, value) => {
+    const id = g.id()
+    const [a, n, k, x] = [`a${id}`, `n${id}`, `k${id}_`, `x${id}`]
+    return (
+      `{const ${a}=${value};let ${n}=0;for(const ${k} in ${a})if(${a}[${k}]!==undefined)${n}++;${gwUint(g, n)}` +
+      `for(const ${k} in ${a}){const ${x}=${a}[${k}];if(${x}!==undefined){o=wSym(${k},u8,o);${gwOf(codec, g, x)}}}}`
+    )
+  },
+  gr: (g, target) => {
+    const id = g.id()
+    const [a, n, i, k, x] = [`a${id}`, `n${id}`, `i${id}`, `k${id}_`, `x${id}`]
+    return (
+      `{let ${n};${grUint(g, n)}if(!(${n}<=u8.length-o))throw new Error('list past the end');` +
+      `const ${a}={};for(let ${i}=0;${i}<${n};${i}++){const ${k}=rSym(u8,o);o=cursor.o;let ${x};${grOf(codec, g, x)}${a}[${k}]=${x}}${target}=${a}}`
+    )
+  },
 })
 
 export const optional = <T>(codec: Codec<T>): OptionalCodec<T> => ({ optional: codec })

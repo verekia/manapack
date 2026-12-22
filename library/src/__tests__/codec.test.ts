@@ -545,6 +545,54 @@ test('a record keeps its keys and their order', () => {
   expect(over(cooldowns, {})).toEqual({})
 })
 
+test('a record of anything is written and read alike by the compiled form and the interpreter', () => {
+  type Stat = { level: number; x?: number }
+  type Bag = {
+    counts: Record<string, number>
+    stats: Record<string, Stat | null>
+    lists: Record<string, string[]>
+    nested?: Record<string, Record<string, boolean>>
+  }
+  const make = () =>
+    lone(
+      struct<Bag>({
+        counts: record(uint),
+        stats: record(nullable(struct<Stat>({ level: uint, x: optional(float) }))),
+        lists: record(list(sym())),
+        nested: optional(record(record(bool))),
+      }),
+    )
+  const many = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`key-${i}`, i * 40]))
+  const bags: Bag[] = [
+    { counts: {}, stats: {}, lists: {} },
+    {
+      counts: many(3),
+      stats: { a: { level: 1, x: 0.5 }, b: null, c: { level: 300 } },
+      lists: { l: ['a', 'l'], m: [] },
+    },
+    { counts: many(127), stats: {}, lists: {}, nested: { a: { b: true, c: false }, d: {} } },
+    // a size of two bytes, more names than a socket keeps
+    { counts: many(300), stats: {}, lists: { l: ['key-1'] }, nested: {} },
+    { counts: { gone: undefined as never, there: 2 }, stats: {}, lists: {} },
+  ]
+  for (const stateful of [false, true]) {
+    const [fast, slow] = [make(), make()]
+    const states = Array.from({ length: 4 }, () => (stateful ? createWireState() : null))
+    for (const payload of [...bags, ...bags]) {
+      const packed = fast.encode({ type: 'm', payload }, states[0])
+      const read = fast.decode(packed, states[1])
+      setWireCompiled(false)
+      const packedSlow = slow.encode({ type: 'm', payload }, states[2])
+      const readSlow = slow.decode(packedSlow, states[3])
+      setWireCompiled(true)
+      expect(packedSlow.toHex()).toBe(packed.toHex())
+      expect(read).toStrictEqual(readSlow)
+      expect(read.payload).toEqual(payload)
+      expect('gone' in read.payload.counts).toBe(false)
+    }
+  }
+})
+
 describe('self-described values', () => {
   test('whatever JSON takes comes back, undefined included', () => {
     const value = {
